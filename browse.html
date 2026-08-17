@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المشايخ الكرام — عِلْمٌ يُنْتَفَعُ بِهِ</title>
+    <meta name="description" content="تصفح المشايخ الكرام ودروسهم — منصة عِلْمٌ يُنْتَفَعُ بِهِ">
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="المشايخ الكرام — عِلْمٌ يُنْتَفَعُ بِهِ" />
+    <meta property="og:description" content="تصفح المشايخ الكرام واختار الشيخ اللي عايز تسمع دروسه" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ═══════════════════════════════
+       Browse Page — Self-contained
+       Dark + Gold theme
+    ═══════════════════════════════ */
+        :root {
+            --gold: #EDBA26;
+            --gold-dim: rgba(237, 186, 38, .15);
+            --gold-border: rgba(237, 186, 38, .25);
+            --bg-1: #0a0a1a;
+            --bg-2: #1a1a2e;
+            --card-bg: rgba(255, 255, 255, .04);
+            --card-hover: rgba(255, 255, 255, .08);
+            --text-1: #f0f0f0;
+            --text-2: rgba(255, 255, 255, .6);
+            --text-3: rgba(255, 255, 255, .4);
+            --radius: 16px;
+            --transition: .3s cubic-bezier(.23, 1, .32, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+            color: var(--text-1);
+            min-height: 100vh;
+            padding-bottom: 80px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ═══ Scrollbar ═══ */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-border);
+            border-radius: 3px;
+        }
+
+        /* ═══ Breadcrumb ═══ */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .6rem 1.2rem;
+            font-size: .82rem;
+            color: var(--text-3);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb a {
+            color: var(--gold);
+            text-decoration: none;
+            opacity: .8;
+            transition: opacity .2s;
+        }
+
+        .breadcrumb a:hover {
+            opacity: 1;
+        }
+
+        .breadcrumb .sep {
+            opacity: .4;
+        }
+
+        .breadcrumb .current {
+            color: var(--text-2);
+            font-weight: 600;
+        }
+
+        /* ═══ Views ═══ */
+        .view {
+            display: none;
+            animation: fadeIn .35s ease;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* ═══ Page Header ═══ */
+        .page-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: 1rem 1.25rem;
+            background: rgba(10, 10, 26, .92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--gold-border);
+        }
+
+        .page-header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold), #F5D245);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-back {
+            background: var(--gold-dim);
+            border: none;
+            color: var(--gold);
+            font-size: 1rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background var(--transition);
+        }
+
+        .btn-back:hover {
+            background: rgba(237, 186, 38, .25);
+        }
+
+        /* ═══ Container ═══ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* ═══ Hero ═══ */
+        .hero {
+            text-align: center;
+            padding: 2rem 1rem 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: .5rem;
+            background: linear-gradient(135deg, var(--gold), #F5D245);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            color: var(--text-2);
+            font-size: 1rem;
+        }
+
+        /* ═══ Search ═══ */
+        .search-wrap {
+            max-width: 500px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+
+        .search-wrap input {
+            width: 100%;
+            padding: .85rem 1rem .85rem 2.8rem;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 12px;
+            color: var(--text-1);
+            font-size: .95rem;
+            font-family: inherit;
+            outline: none;
+            transition: border var(--transition);
+        }
+
+        .search-wrap input:focus {
+            border-color: var(--gold-border);
+        }
+
+        .search-wrap input::placeholder {
+            color: var(--text-3);
+        }
+
+        .search-wrap .icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-3);
+            font-size: .9rem;
+        }
+
+        /* ═══ Sheikh Grid ═══ */
+        .sheikh-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1.25rem;
+            padding-bottom: 2rem;
+        }
+
+        .sheikh-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, .06);
+            border-radius: var(--radius);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .sheikh-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold-border);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+            background: var(--card-hover);
+        }
+
+        /* Avatar */
+        .sheikh-avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            border: 3px solid rgba(237, 186, 38, .3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gold-dim);
+            font-size: 2rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .sheikh-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sheikh-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-1);
+            margin-bottom: .4rem;
+        }
+
+        .sheikh-count {
+            font-size: .82rem;
+            color: var(--gold);
+            opacity: .8;
+        }
+
+        .sheikh-count i {
+            margin-left: .3rem;
+        }
+
+        /* ═══ Progress Bar ═══ */
+        .sheikh-progress {
+            margin-top: .5rem;
+            width: 100%;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, .06);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--gold);
+            border-radius: 2px;
+            transition: width .5s ease;
+        }
+
+        .progress-text {
+            font-size: .7rem;
+            color: var(--text-3);
+            margin-top: .2rem;
+        }
+
+        /* ═══ Lessons removed — now in lessons.html ═══ */
+
+        /* ═══ Empty / Error / Loading ═══ */
+        .state-msg {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-2);
+        }
+
+        .state-msg i {
+            font-size: 3rem;
+            color: var(--gold);
+            opacity: .35;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .state-msg p {
+            font-size: 1.05rem;
+        }
+
+        .state-msg .retry-btn {
+            margin-top: 1rem;
+            padding: .6rem 1.5rem;
+            background: var(--gold-dim);
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: .9rem;
+            transition: background var(--transition);
+        }
+
+        .state-msg .retry-btn:hover {
+            background: rgba(237, 186, 38, .25);
+        }
+
+        .spinner {
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 1rem;
+            border: 4px solid var(--gold-dim);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ═══ Skeleton Shimmer ═══ */
+        .skeleton-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, .06);
+            border-radius: var(--radius);
+            padding: 1.5rem 1rem;
+            text-align: center;
+        }
+
+        .skeleton-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background: rgba(255, 255, 255, .06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skeleton-line {
+            height: 14px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, .06);
+            margin: .5rem auto 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skeleton-line.w60 {
+            width: 60%;
+        }
+
+        .skeleton-line.w40 {
+            width: 40%;
+        }
+
+        .skeleton-avatar::after,
+        .skeleton-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .08), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* ═══ Bottom Nav ═══ */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 26, .95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            display: flex;
+            justify-content: space-around;
+            padding: .6rem 0;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .2rem;
+            text-decoration: none;
+            color: var(--text-3);
+            font-size: .7rem;
+            padding: .4rem .8rem;
+            border-radius: 8px;
+            transition: color var(--transition);
+        }
+
+        .nav-item i {
+            font-size: 1.3rem;
+        }
+
+        .nav-item.active {
+            color: var(--gold);
+        }
+
+        .nav-item:hover:not(.disabled) {
+            color: var(--gold);
+        }
+
+        .nav-item.disabled {
+            opacity: .3;
+            pointer-events: none;
+        }
+
+        .nav-item .badge-soon {
+            position: absolute;
+            top: -2px;
+            right: -4px;
+            background: rgba(237, 186, 38, .25);
+            color: var(--gold);
+            font-size: .5rem;
+            padding: .1rem .35rem;
+            border-radius: 4px;
+        }
+
+        /* ═══ Responsive ═══ */
+        @media (max-width: 600px) {
+            .sheikh-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .sheikh-avatar {
+                width: 72px;
+                height: 72px;
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══════════════ SCREEN 1: SHEIKHS ══════════════ -->
+    <section id="view-sheikhs" class="view active">
+        <div class="breadcrumb">
+            <a href="/"><i class="fas fa-home" style="font-size:.75rem;"></i> الرئيسية</a>
+            <span class="sep">›</span>
+            <span class="current">المشايخ</span>
+        </div>
+
+        <div class="hero">
+            <h1>🕌 المشايخ الكرام</h1>
+            <p>اختر شيخك المفضل واستمع لدروسه</p>
+        </div>
+
+        <div class="container">
+            <div class="search-wrap">
+                <i class="fas fa-search icon"></i>
+                <input type="text" id="searchSheikhs" placeholder="ابحث عن شيخ...">
+            </div>
+
+            <div id="sheikhsGrid" class="sheikh-grid">
+                <!-- تُملأ بالـ JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════ SCREEN 2: LESSONS — moved to lessons.html ══════════════ -->
+
+    <!-- ══════════════ BOTTOM NAV (ديناميكي من API) ══════════════ -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="التنقل الرئيسي">
+        <!-- Fallback ثابت — يتبدل بالديناميكي من JS -->
+        <a href="/" class="nav-item"><i class="fas fa-home"></i><span>الرئيسية</span></a>
+        <a href="/browse" class="nav-item active"><i class="fas fa-user-tie"></i><span>المشايخ</span></a>
+    </nav>
+
+    <script>
+        // Bottom Nav ديناميكي (مثل index.html)
+        (async function loadDynamicNav() {
+            try {
+                const res = await fetch('/api/public/nav');
+                const items = await res.json();
+                const nav = document.getElementById('bottomNav');
+                if (!items.length) return;
+
+                nav.innerHTML = '';
+                const currentPath = location.pathname;
+
+                items.filter(i => i.type !== 'center').forEach(item => {
+                    const a = document.createElement('a');
+                    a.href = item.href;
+                    a.className = 'nav-item';
+                    if (item.target === '_blank') a.target = '_blank';
+
+                    // Active state
+                    if (item.href === currentPath ||
+                        (item.href === '/browse' && currentPath === '/browse')) {
+                        a.classList.add('active');
+                    }
+
+                    // Disabled + badge
+                    if (item.disabled || item.href === 'javascript:void(0)') {
+                        a.classList.add('disabled');
+                        a.style.position = 'relative';
+                    }
+
+                    a.innerHTML = `<i class="${item.icon}"></i><span>${item.label}</span>`;
+
+                    if (item.badge) {
+                        a.innerHTML += `<span class="badge-soon">${item.badge}</span>`;
+                    }
+
+                    nav.appendChild(a);
+                });
+            } catch (err) {
+                console.log('Nav API fallback (static nav visible)');
+            }
+        })();
+    </script>
+
+    <!-- ══════════════ JAVASCRIPT ══════════════ -->
+    <script>
+        // ═══════════ State ═══════════
+        let allSheikhs = [];
+
+        // ═══════════ Progress Manager (read-only, same API as website.html) ═══════════
+        const ProgressManager = {
+            KEY: 'read_lessons',
+            _get() {
+                try { return JSON.parse(localStorage.getItem(this.KEY) || '{}'); }
+                catch { return {}; }
+            },
+            getReadCount(sheikhId) {
+                const data = this._get();
+                if (!sheikhId) return Object.keys(data).length;
+                return Object.values(data).filter(v => v.sheikhId === sheikhId).length;
+            }
+        };
+
+        // ═══════════ SVG Avatar Placeholder ═══════════
+        function avatarPlaceholder(name) {
+            const initial = name ? name.charAt(0) : '؟';
+            const palette = ['%233b82f6', '%2310b981', '%238b5cf6', '%23ec4899', '%23f59e0b', '%2314b8a6', '%236366f1', '%23ef4444'];
+            const c = palette[(name || '').length % palette.length];
+            return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect fill='${c}' width='100' height='100' rx='50'/%3E%3Ctext x='50' y='55' fill='white' font-size='42' text-anchor='middle' dy='.1em' font-family='Tajawal,sans-serif' font-weight='700'%3E${encodeURIComponent(initial)}%3C/text%3E%3C/svg%3E`;
+        }
+
+        // ═══════════ Load Sheikhs ═══════════
+        // ═══════════ Skeleton Generator ═══════════
+        function showSkeletonSheikhs() {
+            const grid = document.getElementById('sheikhsGrid');
+            grid.innerHTML = Array.from({ length: 6 }, () => `
+                <div class="skeleton-card">
+                    <div class="skeleton-avatar"></div>
+                    <div class="skeleton-line w60"></div>
+                    <div class="skeleton-line w40"></div>
+                </div>
+            `).join('');
+        }
+
+        async function loadSheikhs() {
+            const grid = document.getElementById('sheikhsGrid');
+            showSkeletonSheikhs();
+
+            try {
+                const res = await fetch('/api/public/sheikhs');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+
+                const data = await res.json();
+                allSheikhs = data.sheikhs || data || [];
+
+                renderSheikhs(allSheikhs);
+            } catch (err) {
+                console.error('❌ Load sheikhs:', err);
+                grid.innerHTML = `
+          <div class="state-msg" style="grid-column:1/-1;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>خطأ في تحميل المشايخ</p>
+            <button class="retry-btn" onclick="loadSheikhs()"><i class="fas fa-redo"></i> إعادة المحاولة</button>
+          </div>`;
+            }
+        }
+
+        // ═══════════ Render Sheikhs ═══════════
+        function renderSheikhs(sheikhs) {
+            const grid = document.getElementById('sheikhsGrid');
+
+            if (!sheikhs.length) {
+                grid.innerHTML = `
+          <div class="state-msg" style="grid-column:1/-1;">
+            <i class="fas fa-user-slash"></i>
+            <p>لا يوجد مشايخ حالياً</p>
+          </div>`;
+                return;
+            }
+
+            grid.innerHTML = sheikhs.map(s => {
+                const imgSrc = s.image || avatarPlaceholder(s.name);
+                const fallback = avatarPlaceholder(s.name);
+                const encodedName = encodeURIComponent(s.name);
+                const total = s.lessonCount || 0;
+                const read = ProgressManager.getReadCount(s._id);
+                const pct = total > 0 ? Math.round((read / total) * 100) : 0;
+                return `
+          <div class="sheikh-card" onclick="location.href='/lessons?sheikh=${s._id}&name=${encodedName}'">
+            <div class="sheikh-avatar">
+              <img src="${imgSrc}" alt="${s.name}" onerror="this.src='${fallback}'">
+            </div>
+            <div class="sheikh-name">${s.name}</div>
+            <div class="sheikh-count"><i class="fas fa-book"></i> ${total} درس</div>
+            ${total > 0 ? `
+            <div class="sheikh-progress">
+                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+                <div class="progress-text">${read}/${total} مقروء ${pct > 0 ? `(${pct}%)` : ''}</div>
+            </div>` : ''}
+          </div>`;
+            }).join('');
+        }
+
+        // ═══════════ Search Sheikhs ═══════════
+        document.getElementById('searchSheikhs').addEventListener('input', function () {
+            const q = this.value.trim().toLowerCase();
+            if (!q) return renderSheikhs(allSheikhs);
+            renderSheikhs(allSheikhs.filter(s => s.name.toLowerCase().includes(q)));
+        });
+
+        // ═══════════ Init ═══════════
+        document.addEventListener('DOMContentLoaded', loadSheikhs);
+    </script>
+
+    <!-- 💬 Chat Widget — General Mode (Phase 9C-2) -->
+    <div id="chat-widget" data-general-mode="true"></div>
+    <script src="/public/chat-widget.js"></script>
+</body>
+
+</html>

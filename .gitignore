@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+ 
+# Local Scripts & Docs (NEVER upload)
+*.bat
+*.py
+*.md
+
+# Environment
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Gemini/Agent
+.gemini/
+.agent/
+
+# ملفات شخصية (ممنوع ترفع على النت)
+فشششل غريب
+الخطط الليسنه📍2️⃣🔄
+بروووومت
+ء اقترحات
+walkthrough.md.resolved
+test_dynamic_import.json
+sample_import.json

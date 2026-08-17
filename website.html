@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عِلمٌ يُنتَفَعُ بِه - المنصة الدعوية</title>
+    <meta name="description" content="منصة دعوية تعليمية لنشر العلم الشرعي">
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="عِلمٌ يُنتَفَعُ بِه — المنصة الدعوية" />
+    <meta property="og:description" content="درس إسلامي مفصّل — آيات، أحاديث، فوائد، قصص، شخصيات" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="v3_enhancements.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ═══ Search Results ═══ */
+        .search-results-list {
+            max-height: 55vh;
+            overflow-y: auto;
+            padding: 0 1rem;
+        }
+
+        .search-result-item {
+            padding: .8rem .6rem;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background .2s;
+        }
+
+        .search-result-item:hover {
+            background: rgba(218, 165, 32, .08);
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        /* ============ 🎨 تحسين الكروت الديناميكية ============ */
+        .dynamic-section .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .dynamic-section .card {
+            background: linear-gradient(145deg, rgba(30, 30, 40, 0.95), rgba(20, 20, 30, 0.98));
+            border: 1px solid rgba(218, 165, 32, 0.25);
+            border-radius: 14px;
+            padding: 18px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dynamic-section .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #DAA520, #B8860B);
+            border-radius: 0 14px 14px 0;
+        }
+
+        .dynamic-section .card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(218, 165, 32, 0.5);
+            box-shadow: 0 8px 25px rgba(218, 165, 32, 0.15);
+        }
+
+        .dynamic-section .card h4 {
+            color: #DAA520;
+            font-size: 1.05em;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        /* ============ 🌈 ألوان ديناميكية لكل كارت ============ */
+        /* 🔵 Blue */
+        .card.color-blue {
+            border-color: rgba(59, 130, 246, 0.25);
+        }
+
+        .card.color-blue::before {
+            background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+        }
+
+        .card.color-blue:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+        }
+
+        .card.color-blue h4 {
+            color: #60a5fa;
+        }
+
+        .card.color-blue .styled-list li {
+            border-right-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.06);
+        }
+
+        .card.color-blue .badge {
+            background: rgba(59, 130, 246, 0.12);
+            color: #60a5fa;
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .card.color-blue .sub-section {
+            border-right-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .card.color-blue .sub-section strong {
+            color: #60a5fa;
+        }
+
+        /* 🟢 Green */
+        .card.color-green {
+            border-color: rgba(16, 185, 129, 0.25);
+        }
+
+        .card.color-green::before {
+            background: linear-gradient(180deg, #10b981, #059669);
+        }
+
+        .card.color-green:hover {
+            border-color: rgba(16, 185, 129, 0.5);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.15);
+        }
+
+        .card.color-green h4 {
+            color: #34d399;
+        }
+
+        .card.color-green .styled-list li {
+            border-right-color: #10b981;
+            background: rgba(16, 185, 129, 0.06);
+        }
+
+        .card.color-green .badge {
+            background: rgba(16, 185, 129, 0.12);
+            color: #34d399;
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .card.color-green .sub-section {
+            border-right-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .card.color-green .sub-section strong {
+            color: #34d399;
+        }
+
+        /* 🟣 Purple */
+        .card.color-purple {
+            border-color: rgba(139, 92, 246, 0.25);
+        }
+
+        .card.color-purple::before {
+            background: linear-gradient(180deg, #8b5cf6, #6d28d9);
+        }
+
+        .card.color-purple:hover {
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.15);
+        }
+
+        .card.color-purple h4 {
+            color: #a78bfa;
+        }
+
+        .card.color-purple .styled-list li {
+            border-right-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.06);
+        }
+
+        .card.color-purple .badge {
+            background: rgba(139, 92, 246, 0.12);
+            color: #a78bfa;
+            border-color: rgba(139, 92, 246, 0.2);
+        }
+
+        .card.color-purple .sub-section {
+            border-right-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .card.color-purple .sub-section strong {
+            color: #a78bfa;
+        }
+
+        /* 🩷 Pink */
+        .card.color-pink {
+            border-color: rgba(236, 72, 153, 0.25);
+        }
+
+        .card.color-pink::before {
+            background: linear-gradient(180deg, #ec4899, #be185d);
+        }
+
+        .card.color-pink:hover {
+            border-color: rgba(236, 72, 153, 0.5);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.15);
+        }
+
+        .card.color-pink h4 {
+            color: #f472b6;
+        }
+
+        .card.color-pink .styled-list li {
+            border-right-color: #ec4899;
+            background: rgba(236, 72, 153, 0.06);
+        }
+
+        .card.color-pink .badge {
+            background: rgba(236, 72, 153, 0.12);
+            color: #f472b6;
+            border-color: rgba(236, 72, 153, 0.2);
+        }
+
+        .card.color-pink .sub-section {
+            border-right-color: rgba(236, 72, 153, 0.3);
+        }
+
+        .card.color-pink .sub-section strong {
+            color: #f472b6;
+        }
+
+        /* 🟠 Amber */
+        .card.color-amber {
+            border-color: rgba(217, 119, 6, 0.25);
+        }
+
+        .card.color-amber::before {
+            background: linear-gradient(180deg, #d97706, #b45309);
+        }
+
+        .card.color-amber:hover {
+            border-color: rgba(217, 119, 6, 0.5);
+            box-shadow: 0 8px 25px rgba(217, 119, 6, 0.15);
+        }
+
+        .card.color-amber h4 {
+            color: #fbbf24;
+        }
+
+        .card.color-amber .styled-list li {
+            border-right-color: #d97706;
+            background: rgba(217, 119, 6, 0.06);
+        }
+
+        .card.color-amber .badge {
+            background: rgba(217, 119, 6, 0.12);
+            color: #fbbf24;
+            border-color: rgba(217, 119, 6, 0.2);
+        }
+
+        .card.color-amber .sub-section {
+            border-right-color: rgba(217, 119, 6, 0.3);
+        }
+
+        .card.color-amber .sub-section strong {
+            color: #fbbf24;
+        }
+
+        /* 🔴 Red */
+        .card.color-red {
+            border-color: rgba(239, 68, 68, 0.25);
+        }
+
+        .card.color-red::before {
+            background: linear-gradient(180deg, #ef4444, #dc2626);
+        }
+
+        .card.color-red:hover {
+            border-color: rgba(239, 68, 68, 0.5);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.15);
+        }
+
+        .card.color-red h4 {
+            color: #f87171;
+        }
+
+        .card.color-red .styled-list li {
+            border-right-color: #ef4444;
+            background: rgba(239, 68, 68, 0.06);
+        }
+
+        .card.color-red .badge {
+            background: rgba(239, 68, 68, 0.12);
+            color: #f87171;
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        .card.color-red .sub-section {
+            border-right-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .card.color-red .sub-section strong {
+            color: #f87171;
+        }
+
+        /* 🥇 Gold */
+        .card.color-gold {
+            border-color: rgba(212, 175, 55, 0.25);
+        }
+
+        .card.color-gold::before {
+            background: linear-gradient(180deg, #d4af37, #b8941f);
+        }
+
+        .card.color-gold:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+        }
+
+        .card.color-gold h4 {
+            color: #d4af37;
+        }
+
+        .card.color-gold .styled-list li {
+            border-right-color: #d4af37;
+            background: rgba(212, 175, 55, 0.06);
+        }
+
+        .card.color-gold .badge {
+            background: rgba(212, 175, 55, 0.12);
+            color: #d4af37;
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        .card.color-gold .sub-section {
+            border-right-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .card.color-gold .sub-section strong {
+            color: #d4af37;
+        }
+
+        /* 🫅 Teal */
+        .card.color-teal {
+            border-color: rgba(20, 184, 166, 0.25);
+        }
+
+        .card.color-teal::before {
+            background: linear-gradient(180deg, #14b8a6, #0d9488);
+        }
+
+        .card.color-teal:hover {
+            border-color: rgba(20, 184, 166, 0.5);
+            box-shadow: 0 8px 25px rgba(20, 184, 166, 0.15);
+        }
+
+        .card.color-teal h4 {
+            color: #2dd4bf;
+        }
+
+        .card.color-teal .styled-list li {
+            border-right-color: #14b8a6;
+            background: rgba(20, 184, 166, 0.06);
+        }
+
+        .card.color-teal .badge {
+            background: rgba(20, 184, 166, 0.12);
+            color: #2dd4bf;
+            border-color: rgba(20, 184, 166, 0.2);
+        }
+
+        .card.color-teal .sub-section {
+            border-right-color: rgba(20, 184, 166, 0.3);
+        }
+
+        .card.color-teal .sub-section strong {
+            color: #2dd4bf;
+        }
+
+        .dynamic-section .card p {
+            color: #d4d4d4;
+            line-height: 1.7;
+            font-size: 0.95em;
+        }
+
+        .dynamic-section .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .dynamic-section .badge {
+            background: rgba(218, 165, 32, 0.12);
+            color: #f0d060;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            border: 1px solid rgba(218, 165, 32, 0.2);
+            display: inline-block;
+        }
+
+        .dynamic-section .sub-section {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            border-right: 3px solid rgba(218, 165, 32, 0.3);
+        }
+
+        .dynamic-section .sub-section strong {
+            color: #DAA520;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .dynamic-section .styled-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .dynamic-section .styled-list li {
+            padding: 8px 14px;
+            margin: 4px 0;
+            background: rgba(218, 165, 32, 0.06);
+            border-radius: 8px;
+            border-right: 3px solid #DAA520;
+            color: #e0e0e0;
+            transition: background 0.2s;
+        }
+
+        .dynamic-section .styled-list li:hover {
+            background: rgba(218, 165, 32, 0.12);
+        }
+
+        .dynamic-section .section-title {
+            font-size: 1.4em;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .dynamic-section .section-title span {
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 600px) {
+            .dynamic-section .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ═══ Breadcrumb ═══ */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .5rem 1.2rem;
+            font-size: .8rem;
+            color: rgba(255, 255, 255, .4);
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: #DAA520;
+            text-decoration: none;
+            opacity: .8;
+            transition: opacity .2s;
+        }
+
+        .breadcrumb a:hover {
+            opacity: 1;
+        }
+
+        .breadcrumb .sep {
+            opacity: .3;
+        }
+
+        .breadcrumb .current {
+            color: rgba(255, 255, 255, .6);
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 180px;
+        }
+
+        /* 📅 Phase 10: Date Badge */
+        .lesson-date-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            margin: 12px auto 0;
+            transition: all 0.3s ease;
+        }
+
+        .lesson-date-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+        }
+
+        .date-day-name {
+            color: #d4af37;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .date-separator {
+            color: rgba(212, 175, 55, 0.4);
+        }
+
+        .date-full {
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+
+        .date-badge-icon {
+            font-size: 20px;
+        }
+    </style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- DOMPurify for XSS Protection -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+        <p>جاري التحميل...</p>
+    </div>
+
+    <!-- Breadcrumb Navigation -->
+    <div class="breadcrumb" id="breadcrumbBar" style="display:none;">
+        <a href="/"><i class="fas fa-home" style="font-size:.7rem;"></i> الرئيسية</a>
+        <span class="sep">›</span>
+        <a href="/browse">المشايخ</a>
+        <span class="sep">›</span>
+        <a href="#" id="breadcrumbSheikh">الشيخ</a>
+        <span class="sep">›</span>
+        <span class="current" id="breadcrumbLesson">الدرس</span>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-icon">🕌</div>
+            <h1 id="lessonTitle">عِلمٌ يُنتَفَعُ بِه</h1>
+            <p class="subtitle" id="lessonSubtitle">منصة دعوية تعليمية</p>
+            <div class="tags" id="lessonTags"></div>
+            <!-- 📅 Phase 10: Date Badge -->
+            <div class="lesson-date-badge" id="lessonDateBadge" style="display:none">
+                <span class="date-badge-icon">📅</span>
+                <div class="date-badge-text">
+                    <span class="date-day-name"></span>
+                    <span class="date-separator">•</span>
+                    <span class="date-full"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container" id="navContainer">
+            <a href="#lessons" class="nav-link active"><span class="nav-icon">📚</span><span
+                    class="nav-text">الدروس</span></a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Lessons Selector -->
+        <section id="lessons" class="section">
+            <h2 class="section-title"><span>📚</span> اختر الدرس</h2>
+            <div id="lessonsGrid" class="characters-grid">
+                <div class="card featured" style="text-align: center; padding: 40px;">
+                    <div class="loader" style="margin: 0 auto;"></div>
+                    <p style="margin-top: 20px; color: var(--gold);">جاري تحميل الدروس...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Content Container -->
+        <div id="lessonContent"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p>© 2024 عِلمٌ يُنتَفَعُ بِه - جميع الحقوق محفوظة</p>
+        <p class="footer-dua">اللهم علمنا ما ينفعنا وانفعنا بما علمتنا</p>
+    </footer>
+
+    <!-- Floating Buttons (v3 Style) -->
+    <div class="fab-container">
+        <button class="fab fab-blue" id="searchBtn" aria-label="بحث"><i class="fas fa-search"></i></button>
+
+    </div>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="ابحث في كل الدروس..." autocomplete="off">
+            <button onclick="closeSearch()">✕</button>
+        </div>
+        <div class="search-results-list" id="searchResultsList"></div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ============ Configuration ============
+        const API_URL = window.location.origin + '/api/public/lessons';
+
+        let currentLesson = null;
+        let allLessons = [];
+
+        // ============ Progress Manager (localStorage) ============
+        const ProgressManager = {
+            KEY: 'read_lessons',
+            _get() {
+                try { return JSON.parse(localStorage.getItem(this.KEY) || '{}'); }
+                catch { return {}; }
+            },
+            markAsRead(lessonId, sheikhId) {
+                if (!lessonId) return;
+                const data = this._get();
+                if (!data[lessonId]) {
+                    data[lessonId] = { sheikhId: sheikhId || '', readAt: Date.now() };
+                    try { localStorage.setItem(this.KEY, JSON.stringify(data)); }
+                    catch (e) { console.warn('localStorage full'); }
+                }
+            },
+            isRead(lessonId) {
+                return !!this._get()[lessonId];
+            },
+            getReadCount(sheikhId) {
+                const data = this._get();
+                if (!sheikhId) return Object.keys(data).length;
+                return Object.values(data).filter(v => v.sheikhId === sheikhId).length;
+            },
+            getTotalRead() {
+                return Object.keys(this._get()).length;
+            }
+        };
+
+        // ============ Breadcrumb Update ============
+        function updateBreadcrumb(lesson) {
+            const bar = document.getElementById('breadcrumbBar');
+            if (!bar || !lesson) return;
+            bar.style.display = 'flex';
+
+            const sheikhEl = document.getElementById('breadcrumbSheikh');
+            const lessonEl = document.getElementById('breadcrumbLesson');
+
+            if (sheikhEl && lesson.sheikhName) {
+                sheikhEl.textContent = lesson.sheikhName;
+                sheikhEl.href = `/lessons?sheikh=${lesson.sheikhId || ''}&name=${encodeURIComponent(lesson.sheikhName)}`;
+            }
+            if (lessonEl && lesson.title) {
+                lessonEl.textContent = lesson.title;
+            }
+        }
+
+        // ============ Initialize ============
+        document.addEventListener('DOMContentLoaded', async function () {
+            // قراءة الـ query params من الـ URL
+            const params = new URLSearchParams(window.location.search);
+            const lessonId = params.get('lesson');
+            const sheikhId = params.get('sheikh');
+            const categoryId = params.get('category');
+
+            if (lessonId) {
+                // عرض درس واحد مباشرة
+                await loadSingleLesson(lessonId);
+            } else {
+                // عرض قائمة دروس (مع فلترة اختيارية)
+                const filters = {};
+                if (sheikhId) filters.sheikh = sheikhId;
+                if (categoryId) filters.category = categoryId;
+                await loadLessons(filters);
+            }
+
+            // Hide loading screen
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 800);
+
+
+            initSearch();
+        });
+
+        // ============ Load Lessons from Public API ============
+        async function loadLessons(filters = {}) {
+            try {
+                // بناء الـ query string من الفلاتر
+                const params = new URLSearchParams(filters);
+                const url = params.toString() ? `${API_URL}?${params}` : API_URL;
+
+                const response = await fetch(url);
+                const data = await response.json();
+
+                // الـ API الجديد بيرجع { lessons: [...], pagination: {...} }
+                const lessons = data.lessons || data;
+                allLessons = lessons;
+
+                if (lessons.length === 0) {
+                    showEmptyState();
+                } else {
+                    renderLessonsGrid(lessons);
+                    // Auto-select first lesson (most recent)
+                    selectLessonByIndex(0);
+                    // 🧪 Auto-Discovery Report بعد تحميل كل الدروس
+                    setTimeout(() => SectionResolver.printDiscoveryReport(), 500);
+                }
+            } catch (error) {
+                console.error('Error loading lessons:', error);
+                showErrorState();
+            }
+        }
+
+        // ============ Load Single Lesson by ID ============
+        async function loadSingleLesson(id) {
+            try {
+                const response = await fetch(`${API_URL}/${id}`);
+                if (!response.ok) throw new Error('الدرس غير موجود');
+
+                const lesson = await response.json();
+                allLessons = [lesson];
+                currentLesson = lesson;
+
+                // عرض الدرس مباشرة (نفس نظام العرض الموجود)
+                renderLessonsGrid([lesson]);
+                selectLesson(lesson);
+
+                // ✅ Progress: mark as read + Breadcrumb update
+                ProgressManager.markAsRead(lesson._id, lesson.sheikhId);
+                updateBreadcrumb(lesson);
+
+                // ✅ Search v3: Combined best from 5 AI models
+                // MutationObserver (Gemini) + knownSections (Genspark) + Simple UX (ChatGPT) + Full logic (ernie.baidu)
+                const searchQuery = new URLSearchParams(window.location.search).get('q');
+                if (searchQuery && searchQuery.trim().length >= 2) {
+
+                    // ═══ Known sections fallback map (Genspark) ═══
+                    const KNOWN_SECTIONS = {
+                        'overview': '📋 نظرة عامة',
+                        'quranHadith': '📖 آيات وأحاديث',
+                        'fiqh': '⚖️ الأحكام الفقهية',
+                        'benefits': '💎 الفوائد',
+                        'questions': '❓ الأسئلة',
+                        'stories': '📚 القصص',
+                        'analysis': '🔍 التحليل',
+                        'podcast': '🎙️ بودكاست',
+                        'characters': '👥 الشخصيات',
+                        'practicalApplication': '🏆 التطبيق العملي'
+                    };
+
+                    // ═══ Helper: Get section info ═══
+                    function getSectionInfo(element) {
+                        let el = element;
+                        let depth = 0;
+                        while (el && depth < 20) {
+                            if (el.tagName === 'SECTION' && el.classList.contains('section') && el.id) {
+                                const h2 = el.querySelector('.section-title');
+                                const name = h2 ? h2.textContent.trim() : (KNOWN_SECTIONS[el.id] || el.id);
+                                return { id: el.id, name };
+                            }
+                            el = el.parentElement;
+                            depth++;
+                        }
+                        return { id: '', name: 'غير محدد' };
+                    }
+
+                    // ═══ Helper: Find ALL text matches ═══
+                    function findAllMatches(container, searchText) {
+                        const matches = [];
+                        const searchLower = searchText.toLowerCase();
+                        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+                            acceptNode: (node) => {
+                                const tag = node.parentElement?.tagName;
+                                if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+                                if (!node.textContent.trim()) return NodeFilter.FILTER_SKIP;
+                                return node.textContent.toLowerCase().includes(searchLower)
+                                    ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+                            }
+                        });
+                        while (walker.nextNode()) matches.push(walker.currentNode);
+                        return matches;
+                    }
+
+                    // ═══ Helper: Safe highlight (no replaceChild danger) ═══
+                    function highlightMatch(textNode, searchText) {
+                        const parent = textNode.parentElement;
+                        if (!parent) return null;
+                        const text = textNode.textContent;
+                        const idx = text.toLowerCase().indexOf(searchText.toLowerCase());
+                        if (idx === -1) return null;
+
+                        const before = text.substring(0, idx);
+                        const match = text.substring(idx, idx + searchText.length);
+                        const after = text.substring(idx + searchText.length);
+
+                        const mark = document.createElement('mark');
+                        mark.className = 'search-highlight';
+                        mark.style.cssText = 'background:linear-gradient(135deg,#ffd700,#ffed4e);color:#000;padding:3px 7px;border-radius:5px;font-weight:600;box-shadow:0 2px 8px rgba(255,215,0,.4)';
+                        mark.textContent = match;
+
+                        parent.insertBefore(document.createTextNode(before), textNode);
+                        parent.insertBefore(mark, textNode);
+                        parent.insertBefore(document.createTextNode(after), textNode);
+                        parent.removeChild(textNode);
+
+                        return mark;
+                    }
+
+                    // ═══ Helper: Remove all highlights ═══
+                    function clearHighlights() {
+                        document.querySelectorAll('.search-highlight').forEach(el => {
+                            const parent = el.parentNode;
+                            if (parent) {
+                                parent.replaceChild(document.createTextNode(el.textContent), el);
+                                parent.normalize();
+                            }
+                        });
+                    }
+
+                    // ═══ Helper: Show notification badge ═══
+                    function showSearchBadge(sectionName, current, total) {
+                        document.getElementById('search-found-badge')?.remove();
+                        const badge = document.createElement('div');
+                        badge.id = 'search-found-badge';
+                        badge.style.cssText = `
+                            position:fixed;top:80px;right:20px;z-index:9999;
+                            background:linear-gradient(135deg,#1a1a2e,#16213e);
+                            border:1px solid rgba(218,165,32,.4);
+                            color:#fff;padding:14px 22px;border-radius:12px;
+                            box-shadow:0 8px 25px rgba(0,0,0,.4);
+                            display:flex;align-items:center;gap:12px;
+                            animation:searchBadgeIn .4s ease;
+                            max-width:400px;
+                        `;
+                        badge.innerHTML = `
+                            <i class="fas fa-check-circle" style="color:#DAA520;font-size:1.4rem"></i>
+                            <div style="flex:1">
+                                <div style="font-weight:700;font-size:.95rem;color:#DAA520">تم العثور على النتيجة</div>
+                                <div style="font-size:.82rem;opacity:.85;margin-top:3px">القسم: ${sectionName}</div>
+                                ${total > 1 ? `<div style="font-size:.75rem;opacity:.7;margin-top:3px">النتيجة ${current} من ${total}</div>` : ''}
+                            </div>
+                            ${total > 1 ? `<button onclick="window._searchNext?.()" style="background:#DAA520;color:#000;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:700">التالي ←</button>` : ''}
+                            <button onclick="this.parentElement.remove()" style="background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:1.2rem;padding:0 0 0 8px">✕</button>
+                        `;
+
+                        // Add CSS animations
+                        if (!document.getElementById('search-badge-style')) {
+                            const s = document.createElement('style');
+                            s.id = 'search-badge-style';
+                            s.textContent = `
+                                @keyframes searchBadgeIn { from { transform:translateX(400px);opacity:0 } to { transform:translateX(0);opacity:1 } }
+                                @keyframes searchBadgeOut { from { transform:translateX(0);opacity:1 } to { transform:translateX(400px);opacity:0 } }
+                            `;
+                            document.head.appendChild(s);
+                        }
+
+                        document.body.appendChild(badge);
+
+                        // Auto-hide after 8 seconds
+                        setTimeout(() => {
+                            if (badge.parentElement) {
+                                badge.style.animation = 'searchBadgeOut .4s ease';
+                                setTimeout(() => badge.remove(), 400);
+                            }
+                        }, 8000);
+                    }
+
+                    // ═══ Main: DOM Search with MutationObserver (Gemini) ═══
+                    function performDOMSearch() {
+                        const container = document.getElementById('lessonContent');
+                        if (!container || container.children.length === 0) return false;
+
+                        const rawQ = searchQuery.trim();
+                        console.info(`🔍 بحث عن: "${rawQ}"`);
+
+                        // Strategy 1: Search with original query (keeps symbols)
+                        let allMatches = findAllMatches(container, rawQ);
+
+                        // Strategy 2: Fallback to longest word (cleaned)
+                        let usedWord = rawQ;
+                        if (allMatches.length === 0) {
+                            const words = rawQ.replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(w => w.length >= 2);
+                            if (words.length > 0) {
+                                usedWord = words.sort((a, b) => b.length - a.length)[0];
+                                console.info(`🔍 Fallback: "${usedWord}"`);
+                                allMatches = findAllMatches(container, usedWord);
+                            }
+                        }
+
+                        if (allMatches.length === 0) {
+                            console.warn('❌ لم يتم العثور على النص');
+                            return true; // DOM was ready, just no results
+                        }
+
+                        console.info(`✅ ${allMatches.length} نتيجة`);
+
+                        // Navigation state
+                        let currentIdx = 0;
+
+                        function showMatch(idx) {
+                            clearHighlights();
+                            const node = allMatches[idx];
+                            if (!node || !node.parentElement) return;
+
+                            const section = getSectionInfo(node.parentElement);
+
+                            // Highlight
+                            const mark = highlightMatch(node, usedWord);
+                            if (mark) {
+                                mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+
+                            // Activate nav link
+                            if (section.id) {
+                                document.querySelectorAll('.nav-link').forEach(link => {
+                                    link.classList.remove('active');
+                                    if (link.getAttribute('href') === '#' + section.id) {
+                                        link.classList.add('active');
+                                    }
+                                });
+                            }
+
+                            // Badge
+                            showSearchBadge(section.name, idx + 1, allMatches.length);
+
+                            console.info(`🎯 النتيجة ${idx + 1}/${allMatches.length} — "${section.name}" (id: ${section.id})`);
+                            currentIdx = idx;
+                        }
+
+                        // "Next" button handler
+                        window._searchNext = () => {
+                            const nextIdx = (currentIdx + 1) % allMatches.length;
+                            showMatch(nextIdx);
+                        };
+
+                        // F3 keyboard shortcut
+                        document.addEventListener('keydown', (e) => {
+                            if (e.key === 'F3' || (e.ctrlKey && e.key === 'g')) {
+                                e.preventDefault();
+                                if (allMatches.length > 0) window._searchNext();
+                            }
+                        });
+
+                        showMatch(0);
+                        return true;
+                    }
+
+                    // ═══ Smart DOM readiness (MutationObserver + fallback) ═══
+                    const contentEl = document.getElementById('lessonContent');
+                    if (contentEl && contentEl.children.length > 0) {
+                        // DOM already loaded
+                        setTimeout(performDOMSearch, 300);
+                    } else {
+                        // Wait for DOM via MutationObserver
+                        const observer = new MutationObserver((mutations, obs) => {
+                            const el = document.getElementById('lessonContent');
+                            if (el && el.children.length > 0) {
+                                obs.disconnect();
+                                setTimeout(performDOMSearch, 300);
+                            }
+                        });
+                        observer.observe(document.body, { childList: true, subtree: true });
+
+                        // Fallback timeout (2s max)
+                        setTimeout(() => {
+                            observer.disconnect();
+                            performDOMSearch();
+                        }, 2000);
+                    }
+                }
+
+                // تحديث العنوان
+                document.title = `${lesson.title} | منصة زيزو وبلال`;
+
+            } catch (error) {
+                console.error('Error loading lesson:', error);
+                document.getElementById('lessonsGrid').innerHTML = `
+                    <div class="card warning" style="text-align: center; padding: 40px; grid-column: 1 / -1;">
+                        <h3>❌ الدرس غير موجود</h3>
+                        <p style="color: var(--gray);">قد يكون الدرس محذوفاً أو غير منشور</p>
+                        <a href="/website" style="color: var(--gold); text-decoration: underline; margin-top: 15px; display: inline-block;">← العودة لقائمة الدروس</a>
+                    </div>
+                `;
+            }
+        }
+
+        function showEmptyState() {
+            document.getElementById('lessonsGrid').innerHTML = `
+                <div class="card featured" style="text-align: center; padding: 40px; grid-column: 1 / -1;">
+                    <h3>🕌 لا توجد دروس منشورة بعد</h3>
+                    <p style="color: var(--gray);">أضف دروس من لوحة الأدمن واستخدم التحليل بالذكاء الاصطناعي</p>
+                    <a href="/admin" style="color: var(--gold); text-decoration: underline; margin-top: 15px; display: inline-block;">🔧 لوحة الأدمن</a>
+                </div>
+            `;
+        }
+
+        function showErrorState() {
+            document.getElementById('lessonsGrid').innerHTML = `
+                <div class="card warning" style="text-align: center; padding: 40px; grid-column: 1 / -1;">
+                    <h3>❌ خطأ في الاتصال</h3>
+                    <p style="color: var(--gray);">تأكد من إعداد MongoDB واتصال الإنترنت</p>
+                    <button onclick="location.reload()" style="background: var(--gold); color: var(--black); border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; margin-top: 15px;">🔄 إعادة المحاولة</button>
+                </div>
+            `;
+        }
+
+        // ============ 🏗️ Smart Section Resolver — DRY + SSOT + Auto ============
+        // 📌 مصدر واحد: name + icon + color في مكان واحد لكل قسم
+        const KNOWN_SECTIONS = {
+            // ═══ الأقسام الأساسية ═══
+            metadata: { name: 'بيانات الدرس', icon: '📋', color: 'amber' },
+            overview: { name: 'نظرة عامة', icon: '📋', color: 'amber' },
+            podcast: { name: 'البودكاست', icon: '🎙️', color: 'blue' },
+            characters: { name: 'الشخصيات', icon: '👥', color: 'purple' },
+            quranHadith: { name: 'الآيات والأحاديث', icon: '📖', color: 'amber' },
+            quran: { name: 'القرآن الكريم', icon: '📖', color: 'amber' },
+            fiqh: { name: 'الأحكام الفقهية', icon: '🕌', color: 'amber' },
+            questions: { name: 'الأسئلة', icon: '❓', color: 'green' },
+            benefits: { name: 'الفوائد', icon: '💎', color: 'green' },
+            stories: { name: 'القصص', icon: '📚', color: 'pink' },
+            analysis: { name: 'التحليل', icon: '🔍', color: 'blue' },
+            // ═══ أقسام ديناميكية (13+) ═══
+            lessonMap: { name: 'خريطة الدرس', icon: '🗺️', color: 'blue' },
+            mainPoints: { name: 'النقاط الرئيسية', icon: '📌', color: 'green' },
+            comprehensiveSummary: { name: 'الملخص الشامل', icon: '📋', color: 'teal' },
+            rulings: { name: 'ميزان الأحكام', icon: '⚖️', color: 'red' },
+            fatawa: { name: 'الفتاوى والمسائل', icon: '❓', color: 'red' },
+            kidsCorner: { name: 'بستان الأطفال', icon: '🎨', color: 'pink' },
+            practicalApplications: { name: 'التطبيقات العملية', icon: '🎯', color: 'teal' },
+            practicalApplication: { name: 'التطبيق العملي', icon: '🏆', color: 'teal' },
+            terminology: { name: 'شرح المصطلحات', icon: '📖', color: 'purple' },
+            scholarQuotes: { name: 'أقوال العلماء', icon: '📜', color: 'gold' },
+            realLifeScenarios: { name: 'ربط بالواقع', icon: '🌍', color: 'teal' },
+            realLifeApplications: { name: 'ربط بالواقع', icon: '🌍', color: 'teal' },
+            etiquettes: { name: 'الآداب والسلوكيات', icon: '🎩', color: 'purple' },
+            mindMap: { name: 'الخريطة الذهنية', icon: '🧠', color: 'blue' },
+            flashcards: { name: 'بطاقات الحفظ', icon: '🃏', color: 'amber' },
+            socialMedia: { name: 'للسوشيال ميديا', icon: '📱', color: 'blue' },
+            commonMistakes: { name: 'أخطاء شائعة', icon: '⚠️', color: 'red' },
+            ideas: { name: 'الأفكار الرئيسية', icon: '💡', color: 'green' },
+            advice: { name: 'النصائح العملية', icon: '🎯', color: 'teal' },
+            prosAndCons: { name: 'الإيجابي والسلبي', icon: '💎', color: 'purple' },
+            // ═══ أقسام خاصة ═══
+            suggestions: { name: 'اقتراحات ومقترحات', icon: '💡', color: 'green' },
+            opinion: { name: 'الرأي والتحليل', icon: '👁️', color: 'teal' },
+            proTips: { name: 'لمسة احترافية', icon: '👔', color: 'blue' },
+            innovation: { name: 'ركن الابتكار', icon: '🚀', color: 'purple' },
+            strategy: { name: 'الاستراتيجية والخطط', icon: '♟️', color: 'blue' },
+            bestPractice: { name: 'الأفضل والأحسن', icon: '🏆', color: 'gold' },
+            smartInsights: { name: 'لمسات ذكية', icon: '🧠', color: 'purple' },
+            flexibility: { name: 'المرونة والبدائل', icon: '🔄', color: 'teal' },
+            dynamicFlow: { name: 'الديناميكية والتطور', icon: '🌊', color: 'blue' },
+            conclusion: { name: 'الخلاصة', icon: '🏁', color: 'gold' },
+            // ═══ أقسام مكتشفة ═══
+            bookmarks: { name: 'العلامات المرجعية', icon: '🔖', color: 'gold' },
+            weeklyPlan: { name: 'خطة الأسبوع', icon: '📆', color: 'green' },
+            visualization: { name: 'مشهد تخيلي', icon: '🎬', color: 'pink' },
+            beforeAfter: { name: 'قبل وبعد', icon: '🔄', color: 'purple' },
+            progressLadder: { name: 'سلم التدرج', icon: '🪜', color: 'blue' },
+            badges: { name: 'شارات الإنجاز', icon: '🏆', color: 'gold' },
+            imaginaryDialogues: { name: 'حوارات متخيلة', icon: '💬', color: 'teal' },
+            habitLink: { name: 'ربط بالعادات', icon: '🔗', color: 'green' },
+            funStats: { name: 'إحصائيات ممتعة', icon: '📊', color: 'blue' },
+            faqs: { name: 'الأسئلة الشائعة', icon: '❓', color: 'purple' },
+            relatedTopics: { name: 'مواضيع مرتبطة', icon: '🔗', color: 'teal' },
+            references: { name: 'روابط ومراجع', icon: '📚', color: 'blue' },
+            timeline: { name: 'التسلسل الزمني', icon: '📅', color: 'amber' },
+            quranVerses: { name: 'آيات قرآنية', icon: '📖', color: 'amber' },
+            hadithCollection: { name: 'الأحاديث', icon: '📜', color: 'gold' },
+            practicalSteps: { name: 'خطوات عملية', icon: '👣', color: 'teal' },
+            visualMetaphor: { name: 'استعارة بصرية', icon: '🖼️', color: 'pink' },
+            keyTakeaways: { name: 'النقاط الرئيسية', icon: '🔑', color: 'purple' },
+            // ═══ أقسام مكتشفة من دروس جديدة ═══
+            points: { name: 'النقاط', icon: '📌', color: 'green' },
+            source: { name: 'المصدر', icon: '📚', color: 'blue' },
+            wrong: { name: 'الخطأ', icon: '❌', color: 'red' },
+            right: { name: 'الصواب', icon: '✅', color: 'green' },
+            situation: { name: 'الموقف', icon: '📍', color: 'amber' },
+            answer: { name: 'الإجابة', icon: '💬', color: 'green' },
+            action: { name: 'الفعل', icon: '🎯', color: 'teal' },
+            mistake: { name: 'الخطأ الشائع', icon: '⚠️', color: 'red' },
+            name: { name: 'الاسم', icon: '🏷️', color: 'blue' },
+            keyTopics: { name: 'المواضيع الرئيسية', icon: '🔑', color: 'purple' },
+            keyPoints: { name: 'النقاط الأساسية', icon: '📌', color: 'green' },
+            correction: { name: 'التصحيح', icon: '✏️', color: 'green' },
+            keyT: { name: 'النقاط الرئيسية', icon: '🔑', color: 'purple' },
+        };
+
+        // ============ 🎨 الألوان المسموحة (Allowlist) ============
+        const ALLOWED_COLORS = ['blue', 'green', 'purple', 'pink', 'amber', 'teal', 'gold', 'red'];
+
+        // ============ 🌐 Phase 7: Hybrid Section Loading (API → Hardcoded Fallback) ============
+        const _disabledKeys = new Set(); // أقسام معطلة من الأدمن
+
+        async function loadKnownSections() {
+            try {
+                const res = await fetch('/api/sections');
+                if (!res.ok) throw new Error('API returned ' + res.status);
+                const data = await res.json();
+
+                if (data.resolverFormat && Object.keys(data.resolverFormat).length > 0) {
+                    // 1️⃣ تحديد الأقسام المعطلة (موجودة hardcoded بس مش في API)
+                    const apiKeys = new Set(Object.keys(data.resolverFormat));
+                    _disabledKeys.clear();
+                    for (const key of Object.keys(KNOWN_SECTIONS)) {
+                        if (!apiKeys.has(key)) {
+                            _disabledKeys.add(key); // قسم معطل → هيتجاهل في الـ render
+                        }
+                    }
+                    // 2️⃣ دمج/تحديث الأقسام النشطة من API
+                    Object.assign(KNOWN_SECTIONS, data.resolverFormat);
+                    if (_disabledKeys.size > 0) {
+                        console.log(`%c⚠️ أقسام معطلة (${_disabledKeys.size}): ${[..._disabledKeys].join(', ')}`, 'color: #fbbf24;');
+                    }
+                    console.log(`%c✅ Phase 7: ${data.count} قسم محمّل من API (sync كامل)`, 'color: #34d399; font-weight: bold;');
+                }
+            } catch (err) {
+                console.log('%c⚠️ API أقسام مش متاح — fallback للـ hardcoded', 'color: #fbbf24;');
+            }
+        }
+        // تحميل تلقائي عند فتح الصفحة
+        loadKnownSections();
+
+        // ============ 🧠 SectionResolver — نقطة دخول واحدة (DRY + SSOT + Sanitized) ============
+        const SectionResolver = {
+            _cache: {}, // cache للأداء
+
+            // 🎯 الدالة الرئيسية — resolve(lesson, key) → {name, icon, color}
+            resolve(lesson, key) {
+                const cacheKey = (lesson?._id || '') + ':' + key;
+                if (this._cache[cacheKey]) return this._cache[cacheKey];
+
+                const result = {
+                    name: this._resolveName(lesson, key),
+                    icon: this._resolveIcon(lesson, key),
+                    color: this._resolveColor(lesson, key),
+                };
+                this._cache[cacheKey] = result;
+                return result;
+            },
+
+            // طبقة 1: JSON._sectionLabels → طبقة 2: KNOWN_SECTIONS → طبقة 3: Auto
+            _resolveName(lesson, key) {
+                // 1️⃣ من الـ JSON نفسه (مع sanitization)
+                const jsonLabel = lesson?._sectionLabels?.[key]?.name;
+                if (jsonLabel && typeof jsonLabel === 'string') {
+                    return jsonLabel.trim().substring(0, 50);
+                }
+                // 2️⃣ من القاموس الثابت (fallback للقديم)
+                if (KNOWN_SECTIONS[key]?.name) return KNOWN_SECTIONS[key].name;
+                // 3️⃣ Auto-format ذكي
+                return this._autoFormatName(key);
+            },
+
+            _resolveIcon(lesson, key) {
+                // 1️⃣ من JSON (سماح emoji فقط)
+                const jsonIcon = lesson?._sectionLabels?.[key]?.icon;
+                if (jsonIcon && typeof jsonIcon === 'string' && this._isValidIcon(jsonIcon)) {
+                    return jsonIcon;
+                }
+                // 2️⃣ من القاموس → 3️⃣ default
+                return KNOWN_SECTIONS[key]?.icon || '✨';
+            },
+
+            _resolveColor(lesson, key) {
+                // 1️⃣ من JSON (allowlist فقط)
+                const jsonColor = lesson?._sectionLabels?.[key]?.color;
+                if (jsonColor && ALLOWED_COLORS.includes(jsonColor)) {
+                    return jsonColor;
+                }
+                // 2️⃣ من القاموس → 3️⃣ auto hash
+                return KNOWN_SECTIONS[key]?.color || this._autoColor(key);
+            },
+
+            // ✨ تحويل camelCase لعنوان مقروء
+            _autoFormatName(key) {
+                return key
+                    .replace(/([A-Z])/g, ' $1')
+                    .replace(/^./, c => c.toUpperCase())
+                    .trim();
+            },
+
+            // 🎨 لون ديناميكي ثابت لكل key (hash-based)
+            _autoColor(key) {
+                if (!key) return ALLOWED_COLORS[0];
+                let hash = 0;
+                for (let i = 0; i < key.length; i++) {
+                    hash = key.charCodeAt(i) + ((hash << 5) - hash);
+                }
+                return ALLOWED_COLORS[Math.abs(hash) % ALLOWED_COLORS.length];
+            },
+
+            // ✅ أيقونة صالحة = emoji أو FA class
+            _isValidIcon(icon) {
+                // سماح emoji (أي حرف فوق U+2000) أو FontAwesome pattern
+                if (/^fa-(solid|regular|brands) fa-[a-z0-9-]+$/.test(icon)) return true;
+                if (icon.length <= 4 && /[^\x00-\x7F]/.test(icon)) return true;
+                return false;
+            },
+
+            // ترجمة مفتاح فرعي
+            translateSubKey(key) {
+                return KNOWN_SUB_KEYS[key] || this._autoFormatName(key);
+            },
+
+            // تنظيف الكاش (عند تحميل درس جديد)
+            clearCache() {
+                this._cache = {};
+            },
+
+            // ============ 🧪 Auto-Discovery Logger ============
+            _discoveryLog: {},  // { key: { count, lessons[], firstSeen } }
+
+            logDiscovery(key, lessonTitle) {
+                if (KNOWN_SECTIONS[key]) return; // معروف → مش محتاج log
+                if (!this._discoveryLog[key]) {
+                    this._discoveryLog[key] = { count: 0, lessons: [], firstSeen: Date.now() };
+                }
+                this._discoveryLog[key].count++;
+                if (lessonTitle && !this._discoveryLog[key].lessons.includes(lessonTitle)) {
+                    this._discoveryLog[key].lessons.push(lessonTitle);
+                }
+            },
+
+            // 📊 تقرير الاكتشاف (Discovery Levels — ألوان حسب عدد الظهور)
+            printDiscoveryReport() {
+                const unknowns = Object.keys(this._discoveryLog);
+                if (unknowns.length === 0) {
+                    console.log('%c✅ كل الأقسام معروفة — مفيش أقسام جديدة!', 'color: #3FD47B; font-weight: bold');
+                    return;
+                }
+                console.group('%c🧪 Auto-Discovery Report', 'color: #FFD700; font-size: 14px; font-weight: bold');
+                console.warn(`⚠️ ${unknowns.length} قسم جديد غير معروف:`);
+                unknowns.forEach(key => {
+                    const d = this._discoveryLog[key];
+                    // Discovery Levels: أحمر (10+) / برتقالي (3+) / أخضر (1-2)
+                    const color = d.count >= 10 ? '#ff4444' : d.count >= 3 ? '#ffaa00' : '#44ff44';
+                    const level = d.count >= 10 ? '🔴 CRITICAL' : d.count >= 3 ? '🟡 WARN' : '🟢 INFO';
+                    console.log(
+                        `%c  ${level} %c"${key}"%c → ظهر ${d.count} مرة في: ${d.lessons.join('، ')}`,
+                        `color: ${color}; font-weight: bold`,
+                        'color: #E0E0E0; font-weight: bold',
+                        'color: #AAAAAA'
+                    );
+                });
+                console.log('%c💡 ضيفهم في KNOWN_SECTIONS عشان يظهروا بالعربي!', 'color: #64B5F6');
+                console.groupEnd();
+            },
+
+            // 📤 Export JSON جاهز للإضافة في KNOWN_SECTIONS
+            exportDiscoveryJSON() {
+                const unknowns = Object.keys(this._discoveryLog);
+                if (unknowns.length === 0) {
+                    console.log('✅ مفيش أقسام جديدة للتصدير');
+                    return {};
+                }
+                const exported = {};
+                unknowns.forEach(key => {
+                    exported[key] = {
+                        name: this._autoFormatName(key),
+                        icon: this._suggestIcon(key),
+                        color: this._autoColor(key)
+                    };
+                });
+                console.group('%c📤 Export Ready — انسخ وألصق في KNOWN_SECTIONS:', 'color: #64B5F6; font-weight: bold');
+                console.log(JSON.stringify(exported, null, 2));
+                console.groupEnd();
+                return exported;
+            },
+
+            // 🎯 اقتراح أيقونة ذكية (keyword-based)
+            _suggestIcon(key) {
+                const k = key.toLowerCase();
+                if (/quran|verse|ayah|ayat/.test(k)) return '📖';
+                if (/hadith|prophet|sunnah/.test(k)) return '📜';
+                if (/dua|prayer|duaa/.test(k)) return '🤲';
+                if (/story|character|narrative/.test(k)) return '👥';
+                if (/benefit|fayda|reward/.test(k)) return '💎';
+                if (/question|quiz|test/.test(k)) return '❓';
+                if (/action|step|practical/.test(k)) return '🎯';
+                if (/warning|mistake|error|wrong/.test(k)) return '⚠️';
+                if (/kid|child|toddler/.test(k)) return '🎨';
+                if (/tip|advice|insight/.test(k)) return '💡';
+                if (/summary|overview|conclusion/.test(k)) return '📋';
+                if (/timeline|history|date/.test(k)) return '📅';
+                return '✨';
+            },
+
+            // ============ 🎯 Smart Section Ordering ============
+            // Priority Score (تنازلي: الأعلى رقم = الأعلى أهمية)
+            sortSectionKeys(keys) {
+                return [...keys].sort((a, b) => {
+                    const scoreA = SECTION_PRIORITY[a] ?? 0;
+                    const scoreB = SECTION_PRIORITY[b] ?? 0;
+                    return scoreB - scoreA; // تنازلي = الأعلى أولاً
+                });
+            }
+        };
+
+        // ============ 🎯 SECTION_PRIORITY — ترتيب الأقسام حسب الأهمية ============
+        // الأعلى رقم = الأعلى أهمية (أول حاجة تظهر)
+        const SECTION_PRIORITY = {
+            // 🥇 الطبقة 1: القرآن والسنة (90-100)
+            quranHadith: 100,
+            quranVerses: 95,
+            quran: 95,
+            hadithCollection: 90,
+            // 🥈 الطبقة 2: الملخص والنقاط (70-89)
+            overview: 85,
+            keyTakeaways: 80,
+            keyPoints: 78,
+            mainPoints: 76,
+            points: 74,
+            ideas: 72,
+            // 🥉 الطبقة 3: الشخصيات والقصص (50-69)
+            characters: 65,
+            stories: 60,
+            timeline: 55,
+            // الطبقة 4: الفوائد والأحكام (30-49)
+            benefits: 48,
+            fiqh: 46,
+            rulings: 44,
+            practicalSteps: 42,
+            practicalApplications: 40,
+            practicalApplication: 40,
+            advice: 38,
+            etiquettes: 36,
+            commonMistakes: 34,
+            // الطبقة 5: التفاعلي (20-29)
+            questions: 28,
+            kidsCorner: 26,
+            badges: 24,
+            flashcards: 22,
+            // الطبقة 6: التكميلي (5-19)
+            analysis: 18,
+            podcast: 16,
+            socialMedia: 14,
+            faqs: 12,
+            references: 10,
+            relatedTopics: 8,
+            bookmarks: 6,
+        };
+
+        // 🔧 Developer UX — أمر واحد يطبع حالة النظام كلها
+        window.__sectionsReport = function () {
+            console.group('%c📊 Sections System Report', 'color: #FFD700; font-size: 16px; font-weight: bold');
+            console.log(`📚 KNOWN_SECTIONS: ${Object.keys(KNOWN_SECTIONS).length} قسم معروف`);
+            console.log(`🎯 SECTION_PRIORITY: ${Object.keys(SECTION_PRIORITY).length} قسم مرتب`);
+            SectionResolver.printDiscoveryReport();
+            SectionResolver.exportDiscoveryJSON();
+            console.groupEnd();
+        };
+
+        // ⬇️ backward-compatible aliases (عشان الكود القديم ميتكسرش)
+        const SECTION_LABELS = KNOWN_SECTIONS;
+        const SECTION_COLORS = new Proxy({}, {
+            get: (_, key) => KNOWN_SECTIONS[key]?.color || SectionResolver._autoColor(key)
+        });
+
+        // دالة للحصول على اللون (backward-compatible)
+        function getNextCardColor(sectionKey) {
+            if (!sectionKey) return ALLOWED_COLORS[0];
+            return KNOWN_SECTIONS[sectionKey]?.color || SectionResolver._autoColor(sectionKey);
+        }
+        function resetCardColors() {
+            SectionResolver.clearCache();
+        }
+
+        // ============ 📖 قاموس ترجمة المحتوى الداخلي (KNOWN_SUB_KEYS) ============
+        const KNOWN_SUB_KEYS = {
+            ageRange: 'الفئة العمرية',
+            learningOutcome: 'ماذا يتعلم الطفل',
+            activity: 'النشاط',
+            duration: 'المدة',
+            tools: 'الأدوات',
+            steps: 'الخطوات',
+            rule: 'الحكم',
+            evidence: 'الدليل',
+            explanation: 'الشرح',
+            source: 'المصدر',
+            scholar: 'العالم',
+            quote: 'القول',
+            scenario: 'السيناريو',
+            application: 'التطبيق',
+            mistake: 'الخطأ',
+            correction: 'التصحيح',
+            term: 'المصطلح',
+            definition: 'التعريف',
+            meaning: 'المعنى',
+            category: 'التصنيف',
+            priority: 'الأولوية',
+            status: 'الحالة',
+            type: 'النوع',
+            role: 'الدور',
+            lesson: 'الدرس المستفاد',
+            benefit: 'الفائدة',
+            warning: 'التحذير',
+            tip: 'نصيحة',
+            note: 'ملاحظة',
+            reference: 'المرجع',
+            icon: 'الأيقونة',
+            num: 'الرقم',
+            color: 'اللون',
+            image: 'الصورة',
+            link: 'الرابط',
+            hashtag: 'هاشتاج',
+            platform: 'المنصة',
+            postText: 'نص المنشور',
+            front: 'الوجه',
+            back: 'الخلف',
+            question: 'السؤال',
+            answer: 'الإجابة',
+            isCorrect: 'صحيح؟',
+            // مفاتيح إضافية اكتُشفت من JSON
+            topic: 'الموضوع',
+            connection: 'الارتباط',
+            posts: 'المنشورات',
+            branches: 'الفروع',
+            items: 'العناصر',
+            center: 'المحور',
+            habit: 'العادة',
+            action: 'الفعل',
+            stat: 'الإحصائية',
+            equals: 'يعادل',
+            q: 'السؤال',
+            a: 'الإجابة',
+            day: 'اليوم',
+            task: 'المهمة',
+            level: 'المستوى',
+            goal: 'الهدف',
+            reward: 'الجائزة',
+            condition: 'الشرط',
+            aspect: 'الجانب',
+            before: 'قبل',
+            after: 'بعد',
+            result: 'النتيجة',
+            scene: 'المشهد',
+            speaker: 'المتحدث',
+            dialogue: 'الحوار',
+            dialogues: 'الحوارات',
+            event: 'الحدث',
+            details: 'التفاصيل',
+            practice: 'العمل',
+            whyWrong: 'لماذا خطأ',
+            consequence: 'النتيجة',
+            prohibition: 'النهي',
+            degree: 'الدرجة',
+            oneLine: 'باختصار',
+            quickSummary: 'الملخص السريع',
+            keyPoints: 'النقاط الرئيسية',
+            mainTakeaway: 'الدرس الأساسي',
+            dashboard: 'لوحة المتابعة',
+            doThis: 'افعل ✅',
+            dontDoThis: 'لا تفعل ❌',
+            rewards: 'الثواب',
+            correctPractices: 'الأعمال الصحيحة',
+            wrongPractices: 'الأخطاء الشائعة',
+            important: 'المهم',
+            days: 'الأيام',
+            levels: 'المستويات',
+            habits: 'العادات',
+            stats: 'الإحصائيات',
+            list: 'القائمة',
+            cards: 'البطاقات',
+            topics: 'المواضيع',
+            comparisons: 'المقارنات',
+            events: 'الأحداث',
+            books: 'الكتب',
+            author: 'المؤلف',
+            hadithSources: 'مصادر الأحاديث',
+            sunan: 'السنن',
+            hashtags: 'الهاشتاجات',
+            content: 'المحتوى',
+            moral: 'العبرة',
+            challenge: 'التحدي',
+            discussion: 'للنقاش',
+            reflection: 'للتأمل',
+            keyInsight: 'البصيرة',
+            visualDescription: 'الوصف البصري',
+            situation: 'الموقف',
+            wrong: 'الخطأ',
+            right: 'الصح',
+            etiquette: 'الأدب',
+            how: 'كيف',
+            ruling: 'الحكم',
+            song: 'الأنشودة',
+            // مفاتيح اكتُشفت من practicalApplications
+            daily: 'يومي',
+            weekly: 'أسبوعي',
+            monthly: 'شهري',
+            forFamily: 'للأسرة',
+            time: 'الوقت',
+            when: 'متى',
+            // مفاتيح اكتُشفت من terminology
+            origin: 'الأصل',
+            context: 'السياق',
+            opposite: 'العكس',
+            cause: 'السبب',
+            // مفاتيح من lessonMap و kidsCorner
+            mainTopic: 'الموضوع الرئيسي',
+            subtopics: 'المواضيع الفرعية',
+            simpleSummary: 'ملخص بسيط',
+            funFacts: 'حقائق ممتعة',
+            // مفاتيح من questions
+            review: 'مراجعة',
+            thinking: 'تفكير',
+            hint: 'تلميح',
+            // مفاتيح من characters
+            bio: 'نبذة',
+            whyMentioned: 'لماذا ذُكر',
+            traits: 'الصفات',
+            lessons: 'الدروس المستفادة',
+            stage: 'المرحلة',
+            // مفاتيح من benefits
+            creed: 'عقيدة',
+            manners: 'أخلاق',
+            spiritual: 'روحاني',
+            // مفاتيح من quranHadith
+            surah: 'السورة',
+            ayahNumber: 'رقم الآية',
+            authenticity: 'الثحقيق',
+            narrator: 'الراوي',
+            purpose: 'الغرض',
+            dua: 'الأدعية',
+            ayat: 'الآيات',
+            hadith: 'الأحاديث',
+            // مفاتيح عامة
+            title: 'العنوان',
+            subtitle: 'العنوان الفرعي',
+            difficulty: 'المستوى',
+            readingTime: 'وقت القراءة',
+            date: 'التاريخ',
+            scenarios: 'السيناريوهات',
+            prohibitions: 'المحظورات',
+            toddlers: 'للصغار جداً',
+            kids: 'للأطفال',
+            teens: 'للمراهقين',
+            women: 'للنساء',
+            adults: 'للكبار',
+            // مفاتيح ربط بالواقع + شارات الإنجاز (v3.5)
+            situation: '📍 الموقف',
+            wrong: '❌ الخطأ',
+            right: '✅ الصح',
+            lesson: '💡 الدرس المستفاد',
+            condition: '🎯 المطلوب',
+            // مفاتيح من podcast
+            hook: 'المقدمة الجذابة',
+            intro: 'المقدمة',
+            mainContent: 'المحتوى الرئيسي',
+            callToAction: 'دعوة للعمل',
+            estimatedDuration: 'المدة المتوقعة',
+            tone: 'النبرة',
+            conclusion: 'الخاتمة',
+            // مفاتيح من stories
+            stages: 'المراحل',
+            story: 'القصة',
+            // مفاتيح من commonMistakes
+            severity: 'الخطورة',
+            reason: 'السبب',
+            // مفاتيح من test_dynamic_import.json
+            tafsir: 'التفسير',
+            step: 'الخطوة',
+            metadata: 'البيانات',
+            ageRange: 'الفئة العمرية',
+            // مفاتيح من socialMedia
+            tweet: 'تغريدة',
+            whatsappStatus: 'حالة واتساب',
+            designQuote: 'اقتباس تصميمي',
+            instagramCaption: 'نص انستجرام',
+            // مفاتيح من analysis
+            finalConclusion: 'الخلاصة النهائية',
+            lessonAxes: 'محاور الدرس',
+            axis: 'المحور',
+            connections: 'الروابط',
+            previousTopics: 'مواضيع سابقة',
+            nextTopics: 'مواضيع قادمة',
+            requiredKnowledge: 'معرفة مطلوبة',
+            strengths: 'نقاط القوة',
+            expectedImpact: 'الأثر المتوقع',
+            emotional: 'الأثر العاطفي',
+            behavioral: 'الأثر السلوكي',
+            // مفاتيح من practicalApplication
+            immediate: 'فوري',
+            shortTerm: 'قريب المدى',
+            longTerm: 'بعيد المدى',
+            weeklyChallenge: 'تحدي الأسبوع',
+            checklist: 'قائمة المراجعة',
+            // مفاتيح من rulings
+            correctPractices: 'الممارسات الصحيحة',
+            prohibitions: 'المحظورات',
+            // مفاتيح إضافية
+            description: 'الوصف',
+            name: 'الاسم',
+            text: 'النص',
+            duration: 'المدة',
+        };
+        // ⬇️ backward-compatible alias
+        const SUB_KEY_LABELS = KNOWN_SUB_KEYS;
+
+        function renderLessonsGrid(lessons) {
+            const grid = document.getElementById('lessonsGrid');
+            grid.innerHTML = lessons.map((lesson, index) => `
+                <div class="character-card ${['gold', 'blue', 'purple', 'yellow'][index % 4]}" 
+                     onclick="selectLessonByIndex(${index})"
+                     style="cursor: pointer;" id="lesson-card-${index}">
+                    <div class="char-header">
+                        <span class="char-icon">📖</span>
+                        <div>
+                            <h4>${lesson.title}</h4>
+                            <span class="char-type">${lesson.subtitle || 'درس إسلامي'}</span>
+                        </div>
+                    </div>
+                    ${lesson.aiAnalyzed ? '<div class="char-lessons"><span>✅ تم التحليل بالذكاء الاصطناعي</span></div>' : ''}
+                </div>
+            `).join('');
+        }
+
+        // ============ Select Lesson by Index ============
+        function selectLessonByIndex(index) {
+            if (index < 0 || index >= allLessons.length) return;
+
+            const lesson = allLessons[index];
+            selectLesson(lesson);
+
+            // Highlight selected card
+            document.querySelectorAll('.character-card').forEach((card, i) => {
+                card.classList.remove('selected');
+                if (i === index) card.classList.add('selected');
+            });
+        }
+
+        // ============ Select and Render Lesson ============
+        function selectLesson(lesson) {
+            currentLesson = lesson;
+            resetCardColors(); // إعادة تعيين الألوان عند اختيار درس جديد
+
+            // ✅ Progress: mark as read + Breadcrumb update
+            ProgressManager.markAsRead(lesson._id, lesson.sheikhId);
+            updateBreadcrumb(lesson);
+
+            // Update header
+            document.getElementById('lessonTitle').textContent = lesson.title;
+            document.getElementById('lessonSubtitle').textContent = lesson.subtitle || 'درس إسلامي';
+
+            // Update tags
+            if (lesson.tags && lesson.tags.length > 0) {
+                document.getElementById('lessonTags').innerHTML = lesson.tags.map(tag =>
+                    `<span class="tag">${tag}</span>`
+                ).join('');
+            }
+
+            // 📅 Phase 10: Date Badge
+            const dateBadge = document.getElementById('lessonDateBadge');
+            if (lesson.lessonDate) {
+                const d = new Date(lesson.lessonDate + 'T00:00:00');
+                const dayName = d.toLocaleDateString('ar-EG', { weekday: 'long' });
+                const dayNum = d.getDate();
+                const month = d.toLocaleDateString('ar-EG', { month: 'long' });
+                const shortYear = String(d.getFullYear()).slice(-2);
+                dateBadge.querySelector('.date-day-name').textContent = dayName;
+                dateBadge.querySelector('.date-full').innerHTML = `${dayNum} ${month} <span style="color:#d4af37;font-weight:700;">'${shortYear}</span>`;
+                dateBadge.style.display = 'inline-flex';
+            } else {
+                dateBadge.style.display = 'none';
+            }
+
+            // Build navigation
+            buildNavigation(lesson);
+
+            // Render content
+            renderLessonContent(lesson);
+
+            // Scroll to content
+            document.getElementById('lessonContent').scrollIntoView({ behavior: 'smooth' });
+
+            // 💬 Chat Widget: update lesson ID
+            const chatWidget = document.getElementById('chat-widget');
+            if (chatWidget) chatWidget.dataset.lessonId = lesson._id;
+        }
+
+        function buildNavigation(lesson) {
+            const nav = document.getElementById('navContainer');
+            const sections = [];
+
+            // Known sections to skip when detecting dynamic ones
+            const knownKeys = ['title', 'subtitle', 'tags', 'rawContent', 'rawSource', 'status', 'aiAnalyzed',
+                'overview', 'podcast', 'characters', 'quranHadith', 'fiqh',
+                'questions', 'benefits', 'stories', 'analysis', '_id', 'createdAt', 'updatedAt', '__v',
+                // Metadata fields
+                'sheikhId', 'categoryId', 'selectedCategoryId', 'sectionId',
+                // Enriched fields from Public API
+                'sheikhName', 'sheikhImage', 'categoryName', 'categoryIcon', 'categoryColor',
+                'lessonDate'];  // 📅 Phase 10
+
+            // Check available known sections
+            sections.push({ id: 'lessons', icon: '📚', name: 'الدروس' });
+
+            if (lesson.overview?.message || lesson.overview?.points?.length) {
+                sections.push({ id: 'overview', icon: '📋', name: 'نظرة عامة' });
+            }
+            if (lesson.podcast?.length) {
+                sections.push({ id: 'podcast', icon: '🎙️', name: 'البودكاست' });
+            }
+            if (lesson.characters?.length) {
+                sections.push({ id: 'characters', icon: '👥', name: 'الشخصيات' });
+            }
+            if (lesson.quranHadith?.ayat?.length || lesson.quranHadith?.hadith?.length || lesson.quranHadith?.duaa?.length) {
+                sections.push({ id: 'quran', icon: '📖', name: 'الآيات والأحاديث' });
+            }
+            if (lesson.fiqh?.rewards?.length || lesson.fiqh?.sunan?.length || lesson.fiqh?.warnings?.length || lesson.fiqh?.qa?.length) {
+                sections.push({ id: 'fiqh', icon: '🕌', name: 'الأحكام' });
+            }
+            if (lesson.questions?.trueFalse?.length) {
+                sections.push({ id: 'questions', icon: '❓', name: 'الأسئلة' });
+            }
+            if (lesson.benefits?.length) {
+                sections.push({ id: 'benefits', icon: '💎', name: 'الفوائد' });
+            }
+            if (lesson.stories?.length) {
+                sections.push({ id: 'stories', icon: '📚', name: 'القصص' });
+            }
+            if (lesson.analysis?.map?.length || lesson.analysis?.actionPlan || lesson.analysis?.conclusion) {
+                sections.push({ id: 'analysis', icon: '🔍', name: 'التحليل' });
+            }
+
+            // Add dynamic/custom sections to navigation (مع Smart Section Resolver + Smart Ordering)
+            const dynamicKeys = Object.keys(lesson).filter(key => {
+                if (knownKeys.includes(key)) return false;
+                if (_disabledKeys.has(key)) return false; // 🚫 Phase 7: قسم معطل من الأدمن
+                const value = lesson[key];
+                if (value === null || value === undefined) return false;
+                if (Array.isArray(value) && value.length === 0) return false;
+                if (typeof value === 'object' && Object.keys(value).length === 0) return false;
+                return true;
+            });
+
+            // 🎯 Smart Section Ordering — ترتيب حسب الأهمية
+            const sortedKeys = SectionResolver.sortSectionKeys(dynamicKeys);
+
+            for (const key of sortedKeys) {
+                // 🧠 SectionResolver — 3 طبقات: JSON → KNOWN → Auto
+                const info = SectionResolver.resolve(lesson, key);
+                // 🧪 Auto-Discovery Logger
+                SectionResolver.logDiscovery(key, lesson.title || 'بدون عنوان');
+                sections.push({ id: key, icon: info.icon, name: info.name });
+            }
+
+            nav.innerHTML = sections.map((s, i) => `
+                <a href="#${s.id}" class="nav-link ${i === 0 ? 'active' : ''}">
+                    <span class="nav-icon">${s.icon}</span>
+                    <span class="nav-text">${s.name}</span>
+                </a>
+            `).join('');
+
+            initNavigation();
+        }
+
+        function renderLessonContent(lesson) {
+            const container = document.getElementById('lessonContent');
+            let html = '';
+
+            // Overview Section
+            if (lesson.overview?.message || lesson.overview?.points?.length) {
+                html += renderOverview(lesson.overview);
+            }
+
+            // Podcast Section
+            if (lesson.podcast?.length) {
+                html += renderPodcast(lesson.podcast);
+            }
+
+            // Characters Section
+            if (lesson.characters?.length) {
+                html += renderCharacters(lesson.characters);
+            }
+
+            // Quran & Hadith Section
+            if (lesson.quranHadith?.ayat?.length || lesson.quranHadith?.hadith?.length) {
+                html += renderQuranHadith(lesson.quranHadith);
+            }
+
+            // Fiqh Section
+            if (lesson.fiqh?.rewards?.length || lesson.fiqh?.sunan?.length || lesson.fiqh?.warnings?.length) {
+                html += renderFiqh(lesson.fiqh);
+            }
+
+            // Questions Section
+            if (lesson.questions?.trueFalse?.length) {
+                html += renderQuestions(lesson.questions);
+            }
+
+            // Benefits Section
+            if (lesson.benefits?.length) {
+                html += renderBenefits(lesson.benefits);
+            }
+
+            // Stories Section
+            if (lesson.stories?.length) {
+                html += renderStories(lesson.stories);
+            }
+
+            // Analysis Section
+            if (lesson.analysis?.map?.length || lesson.analysis?.actionPlan || lesson.analysis?.conclusion) {
+                html += renderAnalysis(lesson.analysis);
+            }
+
+            // ============ DYNAMIC SECTIONS (Custom/Unknown) ============
+            // Render any additional sections not handled above
+            const knownKeys = ['title', 'subtitle', 'tags', 'rawContent', 'rawSource', 'status', 'aiAnalyzed',
+                'overview', 'podcast', 'characters', 'quranHadith', 'fiqh',
+                'questions', 'benefits', 'stories', 'analysis', '_id', 'createdAt', 'updatedAt', '__v',
+                // Metadata fields
+                'sheikhId', 'categoryId', 'selectedCategoryId', 'sectionId',
+                // Enriched fields from Public API
+                'sheikhName', 'sheikhImage', 'categoryName', 'categoryIcon', 'categoryColor',
+                'lessonDate',  // 📅 Phase 10
+                // Smart Section Resolver metadata
+                '_sectionLabels'];
+
+            // 🎯 Smart Section Ordering — نفس الترتيب اللي في الـ Nav
+            const dynamicContentKeys = Object.keys(lesson).filter(key => {
+                if (knownKeys.includes(key)) return false;
+                if (_disabledKeys.has(key)) return false; // 🚫 Phase 7: قسم معطل من الأدمن
+                const value = lesson[key];
+                if (value === null || value === undefined) return false;
+                if (Array.isArray(value) && value.length === 0) return false;
+                if (typeof value === 'object' && Object.keys(value).length === 0) return false;
+                return true;
+            });
+            const sortedContentKeys = SectionResolver.sortSectionKeys(dynamicContentKeys);
+
+            for (const key of sortedContentKeys) {
+                html += renderDynamicSection(key, lesson[key], lesson);
+            }
+
+            // ============ FALLBACK: لو مفيش محتوى خالص ============
+            if (!html.trim()) {
+                const shName = lesson.sheikhName || lesson.sheikhId || 'غير محدد';
+                const catName = lesson.categoryName || 'غير مصنف';
+                const catIcon = lesson.categoryIcon || 'fa-solid fa-folder';
+                const catColor = lesson.categoryColor || '#DAA520';
+                const isAnalyzed = lesson.aiAnalyzed ? true : false;
+
+                html = `
+                    <div class="section-card" style="border-right: 4px solid ${catColor}; margin: 20px 0; padding: 30px; background: var(--card-bg, #1a1a2e); border-radius: 16px;">
+                        <div style="text-align: center; margin-bottom: 30px;">
+                            <div style="font-size: 3rem; margin-bottom: 15px;">🕌</div>
+                            <h2 style="color: var(--gold, #DAA520); margin-bottom: 8px; font-size: 1.5rem;">${lesson.title}</h2>
+                            <p style="color: var(--gray, #888); font-size: 1rem;">${lesson.subtitle || 'درس إسلامي'}</p>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 24px 0;">
+                            <div style="background: rgba(255,255,255,0.05); padding: 16px; border-radius: 12px; text-align: center;">
+                                <div style="font-size: 1.5rem; margin-bottom: 8px;"><i class="fa-solid fa-user-tie" style="color: var(--gold, #DAA520);"></i></div>
+                                <div style="color: var(--gray, #888); font-size: 0.85rem;">الشيخ</div>
+                                <div style="color: #fff; font-weight: bold; margin-top: 4px;">${shName}</div>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.05); padding: 16px; border-radius: 12px; text-align: center;">
+                                <div style="font-size: 1.5rem; margin-bottom: 8px;"><i class="${catIcon}" style="color: ${catColor};"></i></div>
+                                <div style="color: var(--gray, #888); font-size: 0.85rem;">القسم</div>
+                                <div style="color: #fff; font-weight: bold; margin-top: 4px;">${catName}</div>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.05); padding: 16px; border-radius: 12px; text-align: center;">
+                                <div style="font-size: 1.5rem; margin-bottom: 8px;">${isAnalyzed ? '✅' : '⏳'}</div>
+                                <div style="color: var(--gray, #888); font-size: 0.85rem;">التحليل</div>
+                                <div style="color: #fff; font-weight: bold; margin-top: 4px;">${isAnalyzed ? 'تم التحليل' : 'لم يتم بعد'}</div>
+                            </div>
+                        </div>
+
+                        ${!isAnalyzed ? `
+                        <div style="text-align: center; margin-top: 24px; padding: 20px; background: rgba(218, 165, 32, 0.1); border-radius: 12px; border: 1px solid rgba(218, 165, 32, 0.2);">
+                            <p style="color: var(--gold, #DAA520); font-size: 1.1rem; margin-bottom: 12px;">
+                                <i class="fa-solid fa-robot"></i> هذا الدرس لم يتم تحليله بالذكاء الاصطناعي بعد
+                            </p>
+                            <p style="color: var(--gray, #888); font-size: 0.9rem; margin-bottom: 16px;">
+                                استخدم AI Master Input في لوحة الأدمن لتحليل الدرس وإنشاء المحتوى التعليمي
+                            </p>
+                            <a href="/admin/panel" style="display: inline-block; background: var(--gold, #DAA520); color: #000; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+                                🔧 لوحة الأدمن
+                            </a>
+                        </div>
+                        ` : `
+                        <div style="text-align: center; margin-top: 24px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 12px;">
+                            <p style="color: var(--gray, #888);">
+                                <i class="fa-solid fa-info-circle"></i> لا يوجد محتوى إضافي لهذا الدرس
+                            </p>
+                        </div>
+                        `}
+                    </div>
+
+                    <div style="text-align: center; margin-top: 16px;">
+                        <a href="/website" style="color: var(--gold, #DAA520); text-decoration: none; font-size: 0.95rem;">
+                            <i class="fa-solid fa-arrow-right"></i> العودة لقائمة الدروس
+                        </a>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // ============ Dynamic Section Renderer (مع الترجمة العربية) ============
+        // Sanitize helper for XSS protection
+        function sanitize(text) {
+            if (typeof DOMPurify !== 'undefined') {
+                return DOMPurify.sanitize(String(text));
+            }
+            // Fallback: basic HTML entity encoding
+            return String(text).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        // ترجمة المفتاح الداخلي للعربي (يستخدم SectionResolver)
+        function translateKey(key) {
+            return SectionResolver.translateSubKey(key);
+        }
+
+        // عرض أي قيمة بشكل ذكي (recursive)
+        function smartRenderValue(value) {
+            if (value === null || value === undefined) return '';
+            if (typeof value === 'boolean') return value ? '✅ نعم' : '❌ لا';
+            if (typeof value === 'string' || typeof value === 'number') return String(value);
+            if (Array.isArray(value)) {
+                if (value.length === 0) return '';
+                if (typeof value[0] === 'string' || typeof value[0] === 'number') {
+                    return '<ul class="styled-list">' + value.map(v => '<li>' + v + '</li>').join('') + '</ul>';
+                }
+                // Array of objects
+                return value.map(item => smartRenderObject(item)).join('');
+            }
+            if (typeof value === 'object') {
+                return smartRenderObject(value);
+            }
+            return String(value);
+        }
+
+        // عرض Object ككارت جميل مع ترجمة المفاتيح (مع لون ديناميكي)
+        function smartRenderObject(obj, sectionKey) {
+            if (!obj || typeof obj !== 'object') return String(obj || '');
+
+            // استخراج العنوان والمحتوى الرئيسي
+            const title = obj.title || obj.name || obj.term || obj.question || obj.mistake || obj.front || '';
+            const content = obj.content || obj.description || obj.meaning || obj.definition || obj.explanation
+                || obj.answer || obj.correction || obj.back || obj.application || obj.text || '';
+            const icon = obj.icon || '';
+
+            // مفاتيح تم استخدامها في العنوان/المحتوى (نتجاهلها في التفاصيل)
+            const usedKeys = ['title', 'name', 'term', 'question', 'mistake', 'front',
+                'content', 'description', 'meaning', 'definition', 'explanation',
+                'answer', 'correction', 'back', 'application', 'text', 'icon'];
+
+            // باقي التفاصيل
+            const details = [];
+            for (const [k, v] of Object.entries(obj)) {
+                if (usedKeys.includes(k)) continue;
+                if (v === null || v === undefined || v === '') continue;
+
+                const label = translateKey(k);
+
+                if (Array.isArray(v)) {
+                    if (v.length === 0) continue;
+                    if (typeof v[0] === 'string' || typeof v[0] === 'number') {
+                        details.push('<div class="sub-section"><strong>' + label + ':</strong><ul class="styled-list">' +
+                            v.map(item => '<li>' + item + '</li>').join('') + '</ul></div>');
+                    } else {
+                        details.push('<div class="sub-section"><strong>' + label + ':</strong>' +
+                            v.map(item => smartRenderObject(item, sectionKey)).join('') + '</div>');
+                    }
+                } else if (typeof v === 'object' && v !== null) {
+                    details.push('<div class="sub-section"><strong>' + label + ':</strong>' +
+                        smartRenderObject(v, sectionKey) + '</div>');
+                } else if (typeof v === 'boolean') {
+                    details.push('<span class="badge">' + label + ': ' + (v ? '✅ نعم' : '❌ لا') + '</span>');
+                } else {
+                    details.push('<span class="badge">' + label + ': ' + v + '</span>');
+                }
+            }
+
+            // الحصول على لون ديناميكي للكارت
+            const cardColor = getNextCardColor(sectionKey);
+
+            return '<div class="card color-' + cardColor + '">' +
+                (icon ? '<span style="font-size:1.3em;margin-left:8px;">' + icon + '</span>' : '') +
+                (title ? '<h4>' + title + '</h4>' : '') +
+                (content ? '<p>' + content + '</p>' : '') +
+                (details.length ? '<div class="badges" style="margin-top:8px;flex-wrap:wrap;gap:6px;">' + details.join(' ') + '</div>' : '') +
+                '</div>';
+        }
+
+        function renderDynamicSection(key, data, lesson = null) {
+            // 🧠 SectionResolver — 3 طبقات: JSON → KNOWN → Auto
+            const info = SectionResolver.resolve(lesson, key);
+            const label = info.name;
+            const icon = info.icon;
+
+            let contentHtml = '';
+
+            if (Array.isArray(data)) {
+                if (data.length === 0) {
+                    contentHtml = '<p style="color:#888;">لا يوجد محتوى في هذا القسم</p>';
+                } else if (typeof data[0] === 'string' || typeof data[0] === 'number') {
+                    // قائمة نصوص بسيطة
+                    contentHtml = '<ul class="styled-list">' +
+                        data.map(item => '<li>' + item + '</li>').join('') + '</ul>';
+                } else {
+                    // قائمة Objects → كروت بألوان ديناميكية
+                    contentHtml = '<div class="cards-grid">' +
+                        data.map(item => smartRenderObject(item, key)).join('') + '</div>';
+                }
+            } else if (typeof data === 'object' && data !== null) {
+                // Object واحد → عرض كل مفتاح بترجمته
+                const items = [];
+                for (const [k, v] of Object.entries(data)) {
+                    if (v === null || v === undefined || v === '') continue;
+                    const subLabel = translateKey(k);
+
+                    if (Array.isArray(v)) {
+                        if (v.length === 0) continue;
+                        if (typeof v[0] === 'string' || typeof v[0] === 'number') {
+                            items.push('<div class="card"><h4>' + subLabel + '</h4>' +
+                                '<ul class="styled-list">' + v.map(item => '<li>' + item + '</li>').join('') + '</ul></div>');
+                        } else {
+                            items.push('<div class="card"><h4>' + subLabel + '</h4>' +
+                                v.map(item => smartRenderObject(item)).join('') + '</div>');
+                        }
+                    } else if (typeof v === 'object' && v !== null) {
+                        items.push('<div class="card"><h4>' + subLabel + '</h4>' +
+                            smartRenderObject(v) + '</div>');
+                    } else if (typeof v === 'boolean') {
+                        items.push('<p><strong>' + subLabel + ':</strong> ' + (v ? '✅ نعم' : '❌ لا') + '</p>');
+                    } else {
+                        items.push('<p><strong>' + subLabel + ':</strong> ' + v + '</p>');
+                    }
+                }
+                contentHtml = items.join('');
+            } else {
+                // قيمة بسيطة (نص/رقم)
+                contentHtml = '<p>' + data + '</p>';
+            }
+
+            return '<section id="' + key + '" class="section dynamic-section">' +
+                '<h2 class="section-title"><span>' + icon + '</span> ' + label + '</h2>' +
+                '<div class="card featured">' + contentHtml + '</div>' +
+                '</section>';
+        }
+
+
+        // ============ Render Sections ============
+        function renderOverview(overview) {
+            return `
+                <section id="overview" class="section">
+                    <h2 class="section-title"><span>📋</span> نظرة عامة</h2>
+                    
+                    ${overview.message ? `
+                    <div class="card featured">
+                        <h3>🎯 الرسالة المركزية</h3>
+                        <p class="highlight-text">"${overview.message}"</p>
+                    </div>
+                    ` : ''
+                }
+
+                    ${(overview.lessonMap || overview.mapItems)?.length ? `
+                    <div class="card">
+                        <h3>🗺️ خريطة الدرس</h3>
+                        <div class="grid-2">
+                            ${(overview.lessonMap || overview.mapItems).map(item => `
+                                <div class="mini-card">
+                                    <div class="mini-icon">${item.icon || '📌'}</div>
+                                    <h4>${item.title}</h4>
+                                    <p>${item.description}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ` : ''
+                }
+
+                    ${overview.points?.length ? `
+                    <div class="card">
+                        <h3>📌 ملخص ${overview.points.length} نقاط رئيسية</h3>
+                        <div class="points-list">
+                            ${overview.points.map((point, i) => {
+                    const pointText = typeof point === 'object' ? (point.text || point.title || '') : point;
+                    const pointIcon = typeof point === 'object' ? (point.icon || '🌟') : '🌟';
+                    const pointNum = typeof point === 'object' ? (point.num || i + 1) : i + 1;
+                    return `
+                                <div class="point">
+                                    <span class="point-num">${pointNum}</span>
+                                    <span class="point-icon">${pointIcon}</span>
+                                    <span>${pointText}</span>
+                                </div>
+                            `}).join('')}
+                        </div>
+                    </div>
+                    ` : ''
+                }
+                </section>
+            `;
+        }
+
+        function renderPodcast(podcast) {
+            return `
+                <section id="podcast" class="section">
+                    <h2 class="section-title"><span>🎙️</span> البودكاست</h2>
+                    <div class="timeline">
+                        ${podcast.map((item, i) => `
+                            <div class="timeline-item ${item.type === 'red' ? 'red' : ''}">
+                                <div class="timeline-badge">${i + 1}</div>
+                                <div class="timeline-content">
+                                    <h4>${item.title}</h4>
+                                    <p>${item.content}</p>
+                                    ${item.quote ? `<div class="quote">"${item.quote}"</div>` : ''}
+                                    ${item.highlight ? `<div class="highlight-box">${item.highlight}</div>` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderCharacters(characters) {
+            const colors = ['gold', 'blue', 'yellow', 'purple'];
+            const icons = ['⭐', '🌟', '💛', '🏃', '👤'];
+
+            return `
+                <section id="characters" class="section">
+                    <h2 class="section-title"><span>👥</span> الشخصيات</h2>
+                    <div class="characters-grid">
+                        ${characters.map((char, i) => `
+                            <div class="character-card ${char.color || colors[i % colors.length]}">
+                                <div class="char-header">
+                                    <span class="char-icon">${char.icon || icons[i % icons.length]}</span>
+                                    <div>
+                                        <h4>${char.name}</h4>
+                                        <span class="char-type">${char.type || char.role || ''}</span>
+                                    </div>
+                                </div>
+                                ${char.events?.length ? `
+                                <ul class="char-events">
+                                    ${char.events.map(e => `<li>${e}</li>`).join('')}
+                                </ul>
+                                ` : ''}
+                                ${char.lessons?.length ? `
+                                <div class="char-lessons">
+                                    ${char.lessons.map(l => `<span>${l}</span>`).join('')}
+                                </div>
+                                ` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderQuranHadith(data) {
+            return `
+                <section id="quran" class="section">
+                    <h2 class="section-title"><span>📖</span> الآيات والأحاديث</h2>
+                    
+                    ${data.ayat?.length ? `
+                    <div class="card">
+                        <h3>📗 الآيات القرآنية</h3>
+                        <div class="ayat-list">
+                            ${data.ayat.map(ayah => `
+                                <div class="ayah-card" onclick="copyText(this)">
+                                    <p class="ayah-text">${ayah.text}</p>
+                                    <div class="ayah-info">
+                                        <span class="surah">${ayah.surah}</span>
+                                        <span class="meaning">${ayah.meaning || ''}</span>
+                                    </div>
+                                    <span class="copy-hint">📋 اضغط للنسخ</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ` : ''
+                }
+
+                    ${data.hadith?.length ? `
+                    <div class="card">
+                        <h3>📕 الأحاديث النبوية</h3>
+                        <div class="hadith-list">
+                            ${data.hadith.map(h => `
+                                <div class="hadith-card" onclick="copyText(this)">
+                                    <p class="hadith-text">"${h.text}"</p>
+                                    <p class="hadith-purpose">🎯 ${h.purpose || ''}</p>
+                                    <span class="copy-hint">📋 اضغط للنسخ</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ` : ''
+                }
+
+                    ${data.duaa?.length ? `
+                    <div class="card">
+                        <h3>🤲 الأدعية</h3>
+                        <div class="dua-list">
+                            ${data.duaa.map(d => `
+                                <div class="dua-card" onclick="copyText(this)">
+                                    <p class="dua-text">${d.text}</p>
+                                    <span class="dua-type">${d.type || ''}</span>
+                                    <span class="copy-hint">📋 اضغط للنسخ</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ` : ''
+                }
+                </section>
+            `;
+        }
+
+        function renderFiqh(fiqh) {
+            return `
+                <section id="fiqh" class="section">
+                    <h2 class="section-title"><span>🕌</span> ${fiqh.title || 'الأحكام الفقهية'}</h2>
+                    
+                    ${fiqh.rewards?.length ? `
+                    <div class="card">
+                        <h3>🎁 ثواب التبكير</h3>
+                        <div class="rewards-grid">
+                            ${fiqh.rewards.map(r => `
+                                <div class="reward-item ${r.color || 'gold'}">
+                                    <span class="reward-time">${r.time}</span>
+                                    <span class="reward-value">${r.icon || ''} ${r.reward || r.value}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ` : ''
+                }
+
+                    ${fiqh.sunan?.length ? `
+                    <div class="card">
+                        <h3>✅ السنن</h3>
+                        <div class="sunan-grid">
+                            ${fiqh.sunan.map(s => `
+                                <div class="sunan-item">
+                                    <span>${s.icon || '✨'}</span>
+                                    ${s.text || s}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ` : ''
+                }
+
+                    ${fiqh.warnings?.length ? `
+                    <div class="card warning">
+                        <h3>🚫 المحذورات</h3>
+                        <ul class="warning-list">
+                            ${fiqh.warnings.map(w => `<li>${w}</li>`).join('')}
+                        </ul>
+                        ${fiqh.warningHadith ? `<div class="hadith-box">"${fiqh.warningHadith}"</div>` : ''}
+                    </div>
+                    ` : ''
+                }
+
+                    ${fiqh.qa?.length ? `
+                    <div class="card">
+                        <h3>❓ مسائل فقهية</h3>
+                        <div class="fiqh-qa">
+                            ${fiqh.qa.map(q => {
+                    const question = q.question || q.q;
+                    const answer = q.answer || q.a;
+                    const isCorrect = q.isCorrect === true || q.correct === true;
+                    return `
+                                <div class="fiqh-item">
+                                    <div class="fiqh-q">${question}</div>
+                                    <div class="fiqh-a">${isCorrect ? '✅' : '❌'} ${answer}</div>
+                                </div>
+                            `}).join('')}
+                        </div>
+                    </div>
+                    ` : ''
+                }
+                </section>
+            `;
+        }
+
+        function renderQuestions(questions) {
+            return `
+                <section id="questions" class="section">
+                    <h2 class="section-title"><span>❓</span> الأسئلة</h2>
+                    
+                    ${questions.trueFalse?.length ? `
+                    <div class="card">
+                        <h3>✅ صح أم خطأ</h3>
+                        <div class="quiz-list">
+                            ${questions.trueFalse.map(q => {
+                // Handle both boolean and string answers
+                const isCorrect = q.isCorrect === true || q.answer === true || q.answer === 'صح' || q.answer === 'صحيح';
+                const answerText = typeof q.answer === 'boolean'
+                    ? (q.answer ? 'صحيح ✓' : 'خطأ ✗')
+                    : (q.answer || (isCorrect ? 'صحيح' : 'خطأ'));
+                const explanation = q.explanation || '';
+                return `
+                                <div class="quiz-item">
+                                    <span class="quiz-q">${q.question}</span>
+                                    <span class="quiz-a ${isCorrect ? 'correct' : 'wrong'}">
+                                        ${isCorrect ? '✅' : '❌'} ${answerText}
+                                    </span>
+                                    ${explanation ? `<p class="quiz-explanation" style="color:#888;font-size:0.9em;margin-top:5px;">💡 ${explanation}</p>` : ''}
+                                </div>
+                            `}).join('')}
+                        </div>
+                    </div>
+                    ` : ''
+                }
+                </section>
+            `;
+        }
+
+        function renderBenefits(benefits) {
+            const colors = ['green', 'blue', 'purple', 'red', 'yellow'];
+
+            return `
+                <section id="benefits" class="section">
+                    <h2 class="section-title"><span>💎</span> الفوائد</h2>
+                    <div class="benefits-table">
+                        <div class="benefits-header">
+                            <span>#</span>
+                            <span>الفائدة</span>
+                            <span>التصنيف</span>
+                        </div>
+                        ${benefits.map((b, i) => `
+                            <div class="benefit-row">
+                                <span>${i + 1}</span>
+                                <span>${b.text || b}</span>
+                                <span class="benefit-tag ${b.color || colors[i % colors.length]}">${b.category || 'عامة'}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderStories(stories) {
+            return `
+                <section id="stories" class="section">
+                    <h2 class="section-title"><span>📚</span> القصص</h2>
+                    ${stories.map(story => `
+                        <div class="story-card">
+                            <h3>📖 ${story.title}</h3>
+                            <div class="story-stages">
+                                ${story.stages?.map(stage => `
+                                    <div class="stage">
+                                        <span class="stage-num">${stage.num}</span>
+                                        <div class="stage-content">
+                                            <h4>${stage.title}</h4>
+                                            <p>${stage.content}</p>
+                                        </div>
+                                    </div>
+                                `).join('') || `<p>${story.content || ''}</p>`}
+                            </div>
+                        </div>
+                    `).join('')
+                }
+                </section>
+            `;
+        }
+
+        function renderAnalysis(analysis) {
+            return `
+                <section id="analysis" class="section">
+                    <h2 class="section-title"><span>🔍</span> التحليل</h2>
+                    
+                    ${analysis.map?.length ? `
+                    <div class="card">
+                        <h3>🗺️ خريطة التحليل</h3>
+                        <div class="grid-2">
+                            ${analysis.map.map(item => `
+                                <div class="mini-card">
+                                    <div class="mini-icon">${item.icon || '📌'}</div>
+                                    <h4>${item.title}</h4>
+                                    <p>${item.content}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ` : ''}
+                    
+                    ${analysis.actionPlan ? `
+                    <div class="card">
+                        <h3>📋 خطة العمل</h3>
+                        ${analysis.actionPlan.immediate?.length ? `
+                            <div class="action-section">
+                                <h4 style="color: #e74c3c;">⚡ فوري</h4>
+                                <ul class="styled-list">${analysis.actionPlan.immediate.map(a => `<li>${a}</li>`).join('')}</ul>
+                            </div>
+                        ` : ''}
+                        ${analysis.actionPlan.shortTerm?.length ? `
+                            <div class="action-section">
+                                <h4 style="color: #f39c12;">📅 قريب المدى</h4>
+                                <ul class="styled-list">${analysis.actionPlan.shortTerm.map(a => `<li>${a}</li>`).join('')}</ul>
+                            </div>
+                        ` : ''}
+                        ${analysis.actionPlan.longTerm?.length ? `
+                            <div class="action-section">
+                                <h4 style="color: #27ae60;">🎯 بعيد المدى</h4>
+                                <ul class="styled-list">${analysis.actionPlan.longTerm.map(a => `<li>${a}</li>`).join('')}</ul>
+                            </div>
+                        ` : ''}
+                    </div>
+                    ` : ''}
+                    
+                    ${analysis.conclusion ? `
+                    <div class="card featured">
+                        <h3>📝 الخلاصة</h3>
+                        <p class="highlight-text">"${analysis.conclusion}"</p>
+                    </div>
+                    ` : ''}
+                </section>
+            `;
+        }
+
+        // ============ Navigation ============
+        function initNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+
+                    if (targetSection) {
+                        const navHeight = document.querySelector('.main-nav').offsetHeight;
+                        const targetPosition = targetSection.offsetTop - navHeight - 10;
+
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Scroll tracking
+            window.addEventListener('scroll', () => {
+                const sections = document.querySelectorAll('.section');
+                let current = '';
+                const navHeight = document.querySelector('.main-nav')?.offsetHeight || 60;
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - navHeight - 50;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // ============ Utilities ============
+        function copyText(element) {
+            const text = element.querySelector('.ayah-text, .hadith-text, .dua-text')?.textContent || element.textContent;
+            navigator.clipboard.writeText(text.trim()).then(() => {
+                showToast('تم النسخ بنجاح! 📋');
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+
+
+        function initSearch() {
+            const searchBtn = document.getElementById('searchBtn');
+            const searchModal = document.getElementById('searchModal');
+            const searchInput = document.getElementById('searchInput');
+            const resultsList = document.getElementById('searchResultsList');
+
+            searchBtn.addEventListener('click', () => {
+                searchModal.classList.add('active');
+                searchInput.focus();
+            });
+
+            searchModal.addEventListener('click', (e) => {
+                if (e.target === searchModal) closeSearch();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeSearch();
+                if (e.ctrlKey && e.key === 'f') {
+                    e.preventDefault();
+                    searchModal.classList.add('active');
+                    searchInput.focus();
+                }
+            });
+
+            // ═══ Debounced Search Logic ═══
+            let timer = null, ctrl = null;
+            searchInput.addEventListener('input', function () {
+                clearTimeout(timer);
+                const q = this.value.trim();
+                if (q.length < 2) { resultsList.innerHTML = ''; return; }
+                timer = setTimeout(() => doSearch(q), 300);
+            });
+
+            async function doSearch(q) {
+                if (ctrl) ctrl.abort();
+                ctrl = new AbortController();
+                resultsList.innerHTML = '<div style="text-align:center;padding:1.5rem;color:rgba(255,255,255,.3);"><i class="fas fa-spinner fa-spin"></i> جاري البحث...</div>';
+                try {
+                    const res = await fetch(`/api/public/search?q=${encodeURIComponent(q)}`, { signal: ctrl.signal });
+                    const data = await res.json();
+                    if (!data.results || !data.results.length) {
+                        resultsList.innerHTML = '<div style="text-align:center;padding:1.5rem;color:rgba(255,255,255,.3);"><i class="fas fa-search"></i> لا توجد نتائج</div>';
+                    } else {
+                        resultsList.innerHTML = data.results.map(r => {
+                            let sectionLabel = '';
+                            if (r.sectionKey && typeof SectionResolver !== 'undefined') {
+                                try {
+                                    const info = SectionResolver.resolve({}, r.sectionKey);
+                                    sectionLabel = info.icon + ' ' + info.name;
+                                } catch (e) { sectionLabel = r.sectionKey; }
+                            }
+                            return `
+                            <div class="search-result-item" onclick="closeSearch(); location.href='/website?lesson=${r._id}&q=${encodeURIComponent(q)}'">
+                                <div style="color:#DAA520;font-weight:600;margin-bottom:3px;">${r.title}</div>
+                                <div style="font-size:.78rem;color:rgba(255,255,255,.4);"><i class="fas fa-user-tie"></i> ${r.sheikhName}${r.categoryName ? ` · <i class="fas fa-folder"></i> ${r.categoryName}` : ''}</div>
+                                ${sectionLabel ? `<div style="font-size:.75rem;color:rgba(218,165,32,.6);margin-top:2px;"><i class="fas fa-bookmark"></i> ${sectionLabel}</div>` : ''}
+                                ${r.snippet ? `<div style="font-size:.75rem;color:rgba(255,255,255,.25);margin-top:3px;line-height:1.4;">${r.snippet}</div>` : ''}
+                            </div>`;
+                        }).join('');
+                    }
+                } catch (e) {
+                    if (e.name !== 'AbortError') { resultsList.innerHTML = '<div style="text-align:center;padding:1rem;color:#ef4444;">خطأ في البحث</div>'; }
+                }
+            }
+        }
+
+        function closeSearch() {
+            document.getElementById('searchModal').classList.remove('active');
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchResultsList').innerHTML = '';
+        }
+
+        // ============ 🎨 v3 Enhancements ============
+
+        // Scroll Reveal with fadeInUp (like mixed-version - works on laptop + mobile)
+        let revealObserver = null;
+        const revealOptions = {
+            root: null,
+            rootMargin: '0px 0px -50px 0px',
+            threshold: 0.05
+        };
+
+        revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.5s ease forwards';
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        // Don't apply animation to existing cards - they should be visible immediately
+        // Animation will only apply to dynamically loaded cards (via addCardActions)
+
+        // Active Section Highlight on Scroll (RTL-aware, dynamic content support)
+        window.addEventListener('scroll', () => {
+            requestAnimationFrame(() => {
+                // Re-query every time to support dynamically loaded content
+                const sections = document.querySelectorAll('.section');
+                const navLinks = document.querySelectorAll('.nav-link');
+                const navContainer = document.getElementById('navContainer');
+
+                let current = '';
+                const middleY = window.innerHeight / 2;
+
+                // Find section that contains the middle of the screen
+                sections.forEach(section => {
+                    if (!section.id) return;
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= middleY && rect.bottom >= middleY) {
+                        current = section.id;
+                    }
+                });
+
+                // Fallback: if no section at middle, use closest to top
+                if (!current) {
+                    sections.forEach(section => {
+                        const top = section.getBoundingClientRect().top;
+                        if (top < 200 && section.id) {
+                            current = section.id;
+                        }
+                    });
+                }
+
+                if (current && navContainer) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + current) {
+                            link.classList.add('active');
+                            // Center active tab using getBoundingClientRect (RTL-safe)
+                            const containerRect = navContainer.getBoundingClientRect();
+                            const linkRect = link.getBoundingClientRect();
+                            const delta = (linkRect.left + linkRect.width / 2) - (containerRect.left + containerRect.width / 2);
+                            navContainer.scrollBy({ left: delta, behavior: 'smooth' });
+                        }
+                    });
+                }
+            });
+        }, { passive: true });
+
+        // ============ 📤 Share / Save / Copy Buttons ============
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // Add share/save/copy buttons to MAIN sections only
+        function addCardActions() {
+            document.querySelectorAll('.dynamic-section').forEach(section => {
+                if (section.querySelector('.card-actions')) return;
+
+                const actions = document.createElement('div');
+                actions.className = 'card-actions';
+                actions.innerHTML = `
+                    <button class="card-action-btn share-btn" onclick="shareCard(this)">
+                        <i class="fas fa-share-alt"></i> مشاركة
+                    </button>
+                    <button class="card-action-btn save-btn" onclick="saveCard(this)">
+                        <i class="fas fa-bookmark"></i> حفظ
+                    </button>
+                    <button class="card-action-btn copy-btn" onclick="copyCard(this)">
+                        <i class="fas fa-copy"></i> نسخ
+                    </button>
+                `;
+                section.appendChild(actions);
+            });
+            // Dynamic cards are now visible immediately - no animation hiding
+        }
+
+        // Share section content with unique link (lesson ID + section ID)
+        function shareCard(btn) {
+            const section = btn.closest('.section') || btn.closest('.dynamic-section');
+            const sectionId = section ? section.id : '';
+            const text = section.innerText.replace(/مشاركة|حفظ|نسخ|محفوظ/g, '').trim();
+
+            // بناء رابط فريد: /website?lesson=XXX#section_id
+            const shareUrl = window.location.origin + window.location.pathname
+                + window.location.search
+                + (sectionId ? '#' + sectionId : '');
+
+            // عنوان القسم (أول h2 أو h3)
+            const heading = section ? (section.querySelector('h2, h3') || {}).textContent : '';
+            const shareTitle = heading ? heading.trim() : 'عِلمٌ يُنتَفَعُ بِه';
+
+            if (navigator.share) {
+                navigator.share({
+                    title: shareTitle,
+                    text: text.substring(0, 200) + '...',
+                    url: shareUrl
+                }).catch(() => { });
+            } else {
+                navigator.clipboard.writeText(shareUrl)
+                    .then(() => showToast('🔗 تم نسخ رابط القسم'))
+                    .catch(() => showToast('❌ فشل النسخ'));
+            }
+        }
+
+        // Save section (bookmark)
+        // === Saved sections storage (localStorage) ===
+        function getSavedKey() {
+            const params = new URLSearchParams(location.search);
+            return 'saved_sections_' + (params.get('lesson') || 'unknown');
+        }
+        function getSavedSections() {
+            try { return JSON.parse(localStorage.getItem(getSavedKey()) || '[]'); }
+            catch { return []; }
+        }
+        function setSavedSections(arr) {
+            localStorage.setItem(getSavedKey(), JSON.stringify(arr));
+        }
+
+        function saveCard(btn) {
+            const saveBtn = btn.closest('.save-btn') || btn;
+            const section = saveBtn.closest('.section') || saveBtn.closest('.dynamic-section');
+            const sectionId = section ? section.id : '';
+
+            saveBtn.classList.toggle('saved');
+            const isSaved = saveBtn.classList.contains('saved');
+            saveBtn.innerHTML = isSaved
+                ? '<i class="fas fa-heart"></i> محفوظ'
+                : '<i class="fas fa-bookmark"></i> حفظ';
+
+            // حفظ/حذف من localStorage
+            let saved = getSavedSections();
+            if (isSaved && sectionId && !saved.includes(sectionId)) {
+                saved.push(sectionId);
+            } else if (!isSaved) {
+                saved = saved.filter(id => id !== sectionId);
+            }
+            setSavedSections(saved);
+
+            showToast(isSaved ? '🔖 تم الحفظ' : '❌ تم إلغاء الحفظ');
+        }
+
+        // تحميل الحالة المحفوظة عند فتح الصفحة
+        function restoreSavedStates() {
+            const saved = getSavedSections();
+            if (!saved.length) return;
+            saved.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (!section) return;
+                const saveBtn = section.querySelector('.save-btn');
+                if (saveBtn && !saveBtn.classList.contains('saved')) {
+                    saveBtn.classList.add('saved');
+                    saveBtn.innerHTML = '<i class="fas fa-heart"></i> محفوظ';
+                }
+            });
+        }
+
+        // Copy section content
+        function copyCard(btn) {
+            const section = btn.closest('.dynamic-section');
+            const text = section.innerText.replace(/مشاركة|حفظ|نسخ/g, '').trim();
+            navigator.clipboard.writeText(text)
+                .then(() => showToast('✅ تم النسخ'))
+                .catch(() => showToast('❌ فشل النسخ'));
+        }
+
+        // Run addCardActions now and also observe for dynamically loaded cards
+        addCardActions();
+        restoreSavedStates(); // ← استرجاع الأقسام المحفوظة
+        const cardObserver = new MutationObserver(() => { addCardActions(); restoreSavedStates(); });
+        cardObserver.observe(document.getElementById('lessonContent') || document.body,
+            { childList: true, subtree: true });
+
+        // Auto-scroll to section if URL has #hash (from share link)
+        if (window.location.hash) {
+            setTimeout(() => {
+                const target = document.querySelector(window.location.hash);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // هايلايت خفيف للقسم عشان يلفت الانتباه
+                    target.style.transition = 'box-shadow 0.5s ease';
+                    target.style.boxShadow = '0 0 20px rgba(237, 186, 38, 0.4)';
+                    setTimeout(() => { target.style.boxShadow = ''; }, 3000);
+                }
+            }, 800); // تأخير عشان المحتوى يكون اتحمل
+        }
+    </script>
+
+    <!-- 💬 Chat Widget (Phase 9A + 9C-1: Sheikh Mode) -->
+    <div id="chat-widget"></div>
+    <script>
+        // 🕌 Phase 9C-1: لو الصفحة اتفتحت من صفحة شيخ → فعّل وضع الشيخ قبل chat-widget.js
+        (function () {
+            const urlSheikh = new URLSearchParams(window.location.search).get('sheikh');
+            const cw = document.getElementById('chat-widget');
+            if (cw && urlSheikh) cw.dataset.sheikhId = urlSheikh;
+        })();
+    </script>
+    <script src="/public/chat-widget.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - لوحة الأدمن</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            direction: rtl;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #d4af37;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .logo p {
+            color: #fff;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #d4af37;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #d4af37;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            border: none;
+            border-radius: 8px;
+            color: #1a1a2e;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .error {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid rgba(231, 76, 60, 0.5);
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+        }
+
+        .error.show {
+            display: block;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translateX(-5px);
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translateX(5px);
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid #d4af37;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <h1>🔐 لوحة الأدمن</h1>
+            <p>عِلمٌ يُنتَفَعُ بِه - إدارة المحتوى</p>
+        </div>
+
+        <div id="error" class="error"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">اسم المستخدم</label>
+                <input type="text" id="username" name="username" placeholder="أدخل اسم المستخدم" required
+                    autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" name="password" placeholder="أدخل كلمة المرور" required
+                    autocomplete="current-password">
+            </div>
+
+            <button type="submit" id="loginBtn">
+                تسجيل الدخول
+            </button>
+        </form>
+
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p style="color: #d4af37; margin-top: 10px;">جاري التحقق...</p>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const errorDiv = document.getElementById('error');
+        const loginBtn = document.getElementById('loginBtn');
+        const loadingDiv = document.getElementById('loading');
+
+        // عند إرسال الفورم
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // إخفاء رسالة الخطأ
+            errorDiv.classList.remove('show');
+
+            // جلب البيانات
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            // التحقق السريع
+            if (!username || !password) {
+                showError('❌ الرجاء إدخال اسم المستخدم وكلمة المرور');
+                return;
+            }
+
+            // عرض اللودر
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'جاري التحقق...';
+            loadingDiv.classList.add('show');
+
+            try {
+                // إرسال الطلب
+                const response = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+                console.log('📝 Login response:', data);
+
+                if (response.ok && data.success) {
+                    // نجح! توجيه للوحة التحكم
+                    console.log('✅ Login successful! Checking redirect target...');
+                    loginBtn.textContent = '✅ نجح!';
+                    loginBtn.style.background = 'linear-gradient(135deg, #27ae60 0%, #2ecc71 100%)';
+
+                    // تحديد وجهة الـ redirect
+                    // أولوية 1: لو في returnUrl في query string
+                    const urlParams = new URLSearchParams(window.location.search);
+                    let redirectTo = urlParams.get('returnUrl');
+
+                    // أولوية 2: لو المستخدم جاي من /admin/panel أو /admin/panel (من الـ referrer)
+                    if (!redirectTo && document.referrer) {
+                        if (document.referrer.includes('/admin/panel')) {
+                            redirectTo = '/admin/panel';
+                        } else if (document.referrer.includes('/admin/panel')) {
+                            redirectTo = '/admin/panel';
+                        }
+                    }
+
+                    // Default: اللوحة الجديدة v5
+                    if (!redirectTo) {
+                        redirectTo = '/admin/panel';
+                    }
+
+                    setTimeout(() => {
+                        console.log('🔄 Redirecting to:', redirectTo);
+                        window.location.href = redirectTo;
+                    }, 500);
+
+                } else {
+                    // فشل
+                    showError(data.error || '❌ فشل تسجيل الدخول');
+                    resetForm();
+                }
+
+            } catch (error) {
+                console.error('Login error:', error);
+                showError('❌ حدث خطأ في الاتصال بالسيرفر');
+                resetForm();
+            }
+        });
+
+        function showError(message) {
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+        }
+
+        function resetForm() {
+            loginBtn.disabled = false;
+            loginBtn.textContent = 'تسجيل الدخول';
+            loginBtn.style.background = 'linear-gradient(135deg, #d4af37 0%, #f4d03f 100%)';
+            loadingDiv.classList.remove('show');
+        }
+
+        // التركيز التلقائي على حقل اسم المستخدم
+        document.getElementById('username').focus();
+    </script>
+</body>
+
+</html>
